@@ -1,69 +1,53 @@
 1:"$Sreact.fragment"
-3:"/peravista-yapi/_next/static/chunks/2f8gegsy2ojc9.js"
+3:"/peravista-yapi/_next/static/chunks/21pydccc1mbtq.js"
 4:I[46061,["$3"],"Ust"]
 5:"/peravista-yapi/_next/static/chunks/12zzghlqdi8c5.js"
 6:I[39756,["$5"],"default"]
 7:I[37457,["$5"],"default"]
-8:"/peravista-yapi/_next/static/chunks/095rleg4nze_u.js"
-9:I[37308,["$3","$8"],"SonukKat"]
-a:"/peravista-yapi/_next/static/chunks/3py2_359vd4u3.js"
-b:I[22016,["$3","$a"],""]
-c:I[21314,["$3"],"HareketDugmesi"]
-13:"$Sreact.suspense"
-14:I[81416,["$3","$a"],"FormOnizleme"]
-15:I[7195,["$3","$a"],"KonuluOnizleme"]
-1b:"ViewportBoundary"
-1c:I[97367,["$5"],"$1b"]
-1d:"MetadataBoundary"
-1e:I[97367,["$5"],"$1d"]
-:HL["/peravista-yapi/_next/static/chunks/3vrsm8ijqepc3.css","style"]
-:HL["/peravista-yapi/_next/static/chunks/3exx71aygkys9.css","style"]
-2:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"[data-js-gerek]{display:none!important}[data-js-yok][hidden]{display:block!important}"}}]
-e:X
-11:X
-11:C
-12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"icerik","className":"Gyut6G_sayfa","children":[["$","div",null,{"className":"Gyut6G_metin","children":[["$","h1",null,{"children":["Ön ",["$","em",null,{"children":"görüşme"}]," isteyin"]}],["$","p",null,{"children":"Numaranızı bırakın, sizi arayalım. Arsanızı, dairenizi ya da binanızı konuşmak için hazırlık yapmanız gerekmiyor."}],null]}],["$","div",null,{"className":"Gyut6G_form","children":["$","$13",null,{"fallback":["$","$L14",null,{"konu":"belirsiz"}],"children":["$","$L15",null,{}]}]}],["$","p",null,{"className":"Gyut6G_hazirlik","children":["Yine de hazırlanmak isterseniz"," ",["$","$Lb",null,{"href":"/kat-karsiligi#liste","children":"beş soruluk listeye"}]," bakın."]}],"$L16"]}],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$e"}}]]
-f:[["children",{"s":"iletisim","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/peravista-yapi/_next/static/chunks/3vrsm8ijqepc3.css","precedence":"next"}],["$","script","script-0",{"src":"/peravista-yapi/_next/static/chunks/2f8gegsy2ojc9.js","async":true}]],["$","html",null,{"lang":"tr","className":"WxmzFW_variable _7cUIfa_variable _1Z-EYG_variable -96x8G_variable","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(d,w){var h=d.documentElement,t=null;try{t=localStorage.getItem('pv-hareket')}catch(e){}\nvar az=t==='az'||w.matchMedia('(prefers-reduced-motion: reduce)').matches;h.dataset.hareket=az?'az':'tam';if(az)return;\nh.dataset.giris='';setTimeout(function(){delete h.dataset.giris},1600)})(document,window)"}}],["$","noscript",null,{"children":"$2"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#icerik","className":"icerige-gec","children":"Ana içeriğe geç"}],["$","$L4",null,{"menu":[{"ad":"Kat Karşılığı","yol":"/kat-karsiligi","konu":"arsa"},{"ad":"Daire İçi Tadilat","yol":"/daire-ici-tadilat","konu":"daire"},{"ad":"Kentsel Dönüşüm","yol":"/kentsel-donusum","konu":"bina"},{"ad":"Süreç","yol":"/#surec"},{"ad":"Sık Sorulanlar","yol":"/#sorular"}]}],["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","main",null,{"id":"icerik","children":["$","$L9",null,{}]}],[["$","link","0",{"rel":"stylesheet","href":"/peravista-yapi/_next/static/chunks/3exx71aygkys9.css","precedence":"next"}]]]}],["$","footer",null,{"className":"izgara -kExcq_alt","data-yazdirma":"gizle","children":[["$","div",null,{"className":"-kExcq_kimlik","children":[["$","span",null,{"className":"CAU-fa_imza","children":[["$","svg",null,{"width":38,"height":38,"viewBox":"0 0 40 40","fill":"none","aria-hidden":"true","className":"CAU-fa_isaret","children":[["$","path",null,{"d":"M8 34V7h9.5C24 7 27 11 27 15.5S24 24 17.5 24H8","stroke":"currentColor","strokeWidth":"1.7"}],["$","path",null,{"d":"m17.5 24 6.5 10L34 7","stroke":"var(--isaret-kavis, var(--bronz))","strokeWidth":"1.7","strokeLinejoin":"round"}]]}],["$","span",null,{"className":"CAU-fa_ad","children":["PeraVista",["$","svg",null,{"className":"CAU-fa_kavis","viewBox":"0 0 108 9","fill":"none","aria-hidden":"true","children":["$","path",null,{"d":"M.5.7H99q8 0 8 7.8","pathLength":1,"stroke":"var(--bronz)","strokeWidth":"1.3","strokeLinecap":"round"}]}]]}],["$","span",null,{"className":"CAU-fa_yapi","children":"YAPI"}]]}],["$","p",null,{"children":["Kat karşılığı inşaat, daire içi tadilat ve kentsel dönüşüm.",["$","br",null,{}],"Sitedeki yapı ve daire görselleri konsept çalışmasıdır."]}],null]}],["$","nav",null,{"aria-label":"Alt menü","className":"-kExcq_menu","children":["$","ul",null,{"children":[[["$","li","/kat-karsiligi",{"children":["$","$Lb",null,{"href":"/kat-karsiligi","children":"Kat Karşılığı"}]}],["$","li","/daire-ici-tadilat",{"children":["$","$Lb",null,{"href":"/daire-ici-tadilat","children":"Daire İçi Tadilat"}]}],["$","li","/kentsel-donusum",{"children":["$","$Lb",null,{"href":"/kentsel-donusum","children":"Kentsel Dönüşüm"}]}],["$","li","/#surec",{"children":["$","$Lb",null,{"href":"/#surec","children":"Süreç"}]}],["$","li","/#sorular",{"children":["$","$Lb",null,{"href":"/#sorular","children":"Sık Sorulanlar"}]}]],["$","li",null,{"children":["$","$Lb",null,{"href":"/iletisim","children":"Ön görüşme"}]}]]}]}],["$","div",null,{"className":"-kExcq_tercih","children":["$","$Lc",null,{}]}]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"PeraVista Yapı\",\"url\":\"https://peravistayapi.com\"}"}}]]}]]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#13211f"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ön görüşme iste | PeraVista Yapı"}],["$","meta","1",{"name":"description","content":"Arsanız, daireniz ya da binanız için PeraVista Yapı ile ön görüşme isteyin. Yalnız telefon numaranız yeterli; tapu ya da ada-parsel bilgisi istenmez."}],["$","meta","2",{"name":"application-name","content":"PeraVista Yapı"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37"]}]}],null]}],"$L38"]}],"p":"$@39","v":null,"s":"$e"}},"u":"$@3a","b":"OAHJZViSPgcSRSdQ9BsMI"}
-3c:I[97367,["$5"],"OutletBoundary"]
-3e:I[27201,["$5"],"IconMark"]
-:HL["/peravista-yapi/_next/static/chunks/38ge_1vf3agcz.css","style"]
-3b:["$undefined",false,[["$","source",null,{"type":"image/avif","srcSet":"/peravista-yapi/peravista/aksam/kapi-800.avif 800w, /peravista-yapi/peravista/aksam/kapi-1280.avif 1280w, /peravista-yapi/peravista/aksam/kapi-1920.avif 1920w","sizes":"(min-width: 900px) max(50vw, 132vh), 110vw","width":1400,"height":1060}],["$","source",null,{"type":"image/webp","srcSet":"/peravista-yapi/peravista/aksam/kapi-800.webp 800w, /peravista-yapi/peravista/aksam/kapi-1280.webp 1280w, /peravista-yapi/peravista/aksam/kapi-1920.webp 1920w","sizes":"(min-width: 900px) max(50vw, 132vh), 110vw","width":1400,"height":1060}]],["$","img",null,{"src":"/peravista-yapi/peravista/aksam/kapi-1280.webp","width":1400,"height":1060,"alt":"Örnek apartmanın akşam ışığı yanan girişi","className":"Gyut6G_resim","loading":"eager","fetchPriority":"high","decoding":"async","draggable":false}]]
-16:["$","figure",null,{"className":"Gyut6G_gorsel","children":[["$","picture",null,{"children":"$3b"}],["$","figcaption",null,{"children":"Konsept görselleştirme"}]]}]
-17:["$","link","0",{"rel":"stylesheet","href":"/peravista-yapi/_next/static/chunks/38ge_1vf3agcz.css","precedence":"next"}]
-18:["$","script","script-0",{"src":"/peravista-yapi/_next/static/chunks/3py2_359vd4u3.js","async":true}]
-19:["$","$L3c",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@3d"}]}]
-1f:["$","link","4",{"rel":"canonical","href":"https://yankieriskin.github.io/peravista-yapi/iletisim/"}]
-20:["$","meta","5",{"name":"format-detection","content":"telephone=no, address=no, email=no"}]
-21:["$","meta","6",{"property":"og:title","content":"Ön görüşme iste | PeraVista Yapı"}]
-22:["$","meta","7",{"property":"og:description","content":"Arsanız, daireniz ya da binanız için PeraVista Yapı ile ön görüşme isteyin. Yalnız telefon numaranız yeterli; tapu ya da ada-parsel bilgisi istenmez."}]
-23:["$","meta","8",{"property":"og:url","content":"https://yankieriskin.github.io/peravista-yapi/iletisim/"}]
-24:["$","meta","9",{"property":"og:site_name","content":"PeraVista Yapı"}]
-25:["$","meta","10",{"property":"og:locale","content":"tr_TR"}]
-26:["$","meta","11",{"property":"og:image","content":"https://yankieriskin.github.io/peravista-yapi/iletisim/opengraph-image.jpg?opengraph-image.1hw4msxwze17_.jpg"}]
-27:["$","meta","12",{"property":"og:image:type","content":"image/jpeg"}]
-28:["$","meta","13",{"property":"og:image:width","content":"1200"}]
-29:["$","meta","14",{"property":"og:image:height","content":"630"}]
-2a:["$","meta","15",{"property":"og:image:alt","content":"PeraVista Yapı. Ön görüşme isteyin. Konsept apartmanın akşam ışığı yanan girişi"}]
-2b:["$","meta","16",{"property":"og:type","content":"website"}]
-2c:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
-2d:["$","meta","18",{"name":"twitter:title","content":"Ön görüşme iste | PeraVista Yapı"}]
-2e:["$","meta","19",{"name":"twitter:description","content":"Arsanız, daireniz ya da binanız için PeraVista Yapı ile ön görüşme isteyin. Yalnız telefon numaranız yeterli; tapu ya da ada-parsel bilgisi istenmez."}]
-2f:["$","meta","20",{"name":"twitter:image","content":"https://yankieriskin.github.io/peravista-yapi/iletisim/opengraph-image.jpg?opengraph-image.1hw4msxwze17_.jpg"}]
-30:["$","meta","21",{"name":"twitter:image:alt","content":"PeraVista Yapı. Ön görüşme isteyin. Konsept apartmanın akşam ışığı yanan girişi"}]
-31:["$","meta","22",{"name":"twitter:image:type","content":"image/jpeg"}]
-32:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
-33:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
-34:["$","link","25",{"rel":"icon","href":"/peravista-yapi/favicon.ico?favicon.29xpeiobb-uzd.ico","sizes":"32x32","type":"image/x-icon"}]
-35:["$","link","26",{"rel":"icon","href":"/peravista-yapi/icon.svg?icon.2eti-q-i_15xh.svg","sizes":"any","type":"image/svg+xml"}]
-36:["$","link","27",{"rel":"apple-touch-icon","href":"/peravista-yapi/apple-icon.png?apple-icon.1x7wndmlptk9x.png","sizes":"180x180","type":"image/png"}]
-37:["$","$L3e","28",{}]
-38:["$","meta",null,{"name":"next-size-adjust","content":""}]
-e:300
-3d:null
-3a:true
-e:C
-10:"$undefined"
-d:"$undefined"
-39:"$undefined"
-1a:"$undefined"
+8:"/peravista-yapi/_next/static/chunks/29n942fkyvf-2.js"
+9:I[65275,["$3","$8"],"BosOda"]
+a:I[21314,["$3"],"HareketDugmesi"]
+b:I[25782,["$3"],"YazilariYak"]
+c:"GorusmePenceresi"
+d:I[8602,["$3"],"$c"]
+14:"/peravista-yapi/_next/static/chunks/2oy6ml2uege3d.js"
+15:I[24944,["$3","$14"],"OdaIsigi"]
+16:"$Sreact.suspense"
+17:I[81416,["$3","$14"],"FormOnizleme"]
+18:I[7195,["$3","$14"],"KonuluOnizleme"]
+19:I[97367,["$5"],"OutletBoundary"]
+1c:"ViewportBoundary"
+1d:I[97367,["$5"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$5"],"$1e"]
+:HL["/peravista-yapi/_next/static/chunks/2kssilqljflf1.css","style"]
+:HL["/peravista-yapi/_next/static/chunks/3nsqf7jk2klsr.css","style"]
+2:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"[data-js-gerek]{display:none!important}body>header{position:absolute!important}"}}]
+f:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"icerik","className":"Gyut6G_sayfa","data-yarim":true,"children":[["$","div",null,{"className":"Gyut6G_sol","data-tepe":true,"children":[["$","$L15",null,{"ilk":"daire"}],["$","div",null,{"className":"Gyut6G_baslik","data-gecis":"yazi","children":[["$","h1",null,{"children":"Görüşme iste"}],["$","p",null,{"className":"Gyut6G_yeterli","children":"Telefon numaranız yeterli."}]]}]]}],["$","div",null,{"className":"Gyut6G_sag","data-gecis":"form","children":[null,["$","$16",null,{"fallback":["$","$L17",null,{"konu":"daire"}],"children":["$","$L18",null,{}]}]]}]]}],[["$","script","script-0",{"src":"/peravista-yapi/_next/static/chunks/2oy6ml2uege3d.js","async":true}]],["$","$L19",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$f"}}]]
+10:[["children",{"s":"iletisim","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/peravista-yapi/_next/static/chunks/2kssilqljflf1.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/peravista-yapi/_next/static/chunks/3nsqf7jk2klsr.css","precedence":"next"}],["$","script","script-0",{"src":"/peravista-yapi/_next/static/chunks/21pydccc1mbtq.js","async":true}]],["$","html",null,{"lang":"tr","className":"WxmzFW_variable _7cUIfa_variable _1Z-EYG_variable -96x8G_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"data-kok":"/peravista-yapi/","dangerouslySetInnerHTML":{"__html":"(function(d,w){var h=d.documentElement,t=null;\nd.addEventListener('error',function(e){var r=e.target;if(r.tagName==='IMG'&&/[.]avif/.test(r.currentSrc))r.parentNode.querySelectorAll('[type=\"image/avif\"]').forEach(function(s){s.type='image/x-avif'})},true);\ntry{t=localStorage.getItem('pv-hareket')}catch(e){}\nvar az=t==='az'||w.matchMedia('(prefers-reduced-motion: reduce)').matches;h.dataset.hareket=az?'az':'tam';if(az)return;\nvar g=w.performance&&performance.getEntriesByType('navigation')[0];\nif(!d.currentScript.dataset.kok||location.pathname.replace(/\\/$/,'')!==d.currentScript.dataset.kok.replace(/\\/$/,'')||location.hash||(g&&g.type==='back_forward'))return;\nvar kisa=g&&g.type==='reload'?'yan':d.referrer.indexOf(location.origin+'/')===0?'yazi':'';\nh.dataset.giris=kisa;setTimeout(function(){delete h.dataset.giris},kisa?1000:4000)})(document,window)"}}],["$","noscript",null,{"children":"$2"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#icerik","className":"icerige-gec","children":"Ana içeriğe geç"}],["$","$L4",null,{}],["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","main",null,{"id":"icerik","children":["$","$L9",null,{}]}],[]]}],["$","footer",null,{"className":"-kExcq_alt","children":[null,["$","p",null,{"className":"-kExcq_not","children":"Görseller konsept çalışmasıdır, tamamlanmış proje değildir."}],["$","$La",null,{}]]}],["$","$Lb",null,{}],["$","$Ld",null,{}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"PeraVista Yapı\",\"url\":\"https://peravistayapi.com\",\"logo\":\"https://peravistayapi.com/icon.svg\"}"}}]]}]]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#000000"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Görüşme iste | PeraVista Yapı"}],["$","meta","1",{"name":"description","content":"Daireniz için PeraVista Yapı ile görüşme isteyin. Telefon numaranız yeterli; odanızı seçin, sizi arayalım."}],["$","meta","2",{"name":"application-name","content":"PeraVista Yapı"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"canonical","href":"https://yankieriskin.github.io/peravista-yapi/iletisim/"}],["$","meta","5",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","6",{"property":"og:title","content":"Görüşme iste | PeraVista Yapı"}],["$","meta","7",{"property":"og:description","content":"Daireniz için PeraVista Yapı ile görüşme isteyin. Telefon numaranız yeterli; odanızı seçin, sizi arayalım."}],["$","meta","8",{"property":"og:url","content":"https://yankieriskin.github.io/peravista-yapi/iletisim/"}],["$","meta","9",{"property":"og:site_name","content":"PeraVista Yapı"}],["$","meta","10",{"property":"og:locale","content":"tr_TR"}],["$","meta","11",{"property":"og:image","content":"https://yankieriskin.github.io/peravista-yapi/opengraph-image.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Daire içi tasarım. Akşam ışığında salon; tavanda PeraVista işareti biçiminde büyük bir lamba yanıyor. Konsept görselleştirme."}],"$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"]}]}],null]}],"$L2c"]}],"p":"$@2d","v":null,"s":"$f"}},"u":"$@2e","b":"fg0c80MK7e35K0q77upW4"}
+2f:I[27201,["$5"],"IconMark"]
+1a:null
+20:["$","meta","15",{"property":"og:type","content":"website"}]
+21:["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}]
+22:["$","meta","17",{"name":"twitter:title","content":"Görüşme iste | PeraVista Yapı"}]
+23:["$","meta","18",{"name":"twitter:description","content":"Daireniz için PeraVista Yapı ile görüşme isteyin. Telefon numaranız yeterli; odanızı seçin, sizi arayalım."}]
+24:["$","meta","19",{"name":"twitter:image","content":"https://yankieriskin.github.io/peravista-yapi/opengraph-image.jpg"}]
+25:["$","meta","20",{"name":"twitter:image:alt","content":"Daire içi tasarım. Akşam ışığında salon; tavanda PeraVista işareti biçiminde büyük bir lamba yanıyor. Konsept görselleştirme."}]
+26:["$","meta","21",{"name":"twitter:image:width","content":"1200"}]
+27:["$","meta","22",{"name":"twitter:image:height","content":"630"}]
+28:["$","link","23",{"rel":"icon","href":"/peravista-yapi/favicon.ico?favicon.1x994783ezhda.ico","sizes":"32x32","type":"image/x-icon"}]
+29:["$","link","24",{"rel":"icon","href":"/peravista-yapi/icon.svg?icon.2yxbgjzntiycw.svg","sizes":"any","type":"image/svg+xml"}]
+2a:["$","link","25",{"rel":"apple-touch-icon","href":"/peravista-yapi/apple-icon.png?apple-icon.444jfwpaj3m7p.png","sizes":"180x180","type":"image/png"}]
+2b:["$","$L2f","26",{}]
+2c:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+2e:true
+f:C
+11:"$undefined"
+e:"$undefined"
+2d:"$undefined"
+1b:"$undefined"
