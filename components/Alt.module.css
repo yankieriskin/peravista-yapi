@@ -1,0 +1,49 @@
+.alt {
+  row-gap: 36px;
+  padding-block: clamp(44px, 5vw, 76px);
+  background: var(--zemin);
+}
+.alt > * {
+  grid-column: 1 / -1;
+}
+.kimlik p {
+  margin-top: 26px;
+  color: var(--sonuk);
+}
+.adres {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  font-style: normal;
+}
+.adres a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration-line: none;
+}
+@media (hover: hover) {
+  .menu a:hover {
+    color: var(--isik);
+    text-decoration: underline;
+    text-decoration-color: var(--bronz);
+    text-underline-offset: 6px;
+  }
+}
+@media (min-width: 900px) {
+  .alt .kimlik {
+    grid-column: 1 / 7;
+  }
+  .alt .menu {
+    grid-column: 7 / 10;
+  }
+  .alt .tercih {
+    grid-column: 10 / -1;
+  }
+}

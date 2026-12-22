@@ -1,0 +1,57 @@
+.dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.dugmeler button {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--sonuk);
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color var(--sure-kisa) var(--egri),
+    color var(--sure-kisa) var(--egri),
+    border-color var(--sure-kisa) var(--egri);
+}
+.dugmeler .ana {
+  border-color: var(--isik);
+  color: var(--isik);
+}
+@media (hover: hover) {
+  .dugmeler button:hover {
+    background: var(--isik);
+    border-color: var(--isik);
+    color: var(--zemin);
+  }
+}
+/* Üç düğme telefonda tek sırada kalır. */
+@media (max-width: 479px) {
+  .dugmeler {
+    gap: 8px;
+  }
+  .dugmeler button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 379px) {
+  .dugmeler button {
+    padding-inline: 10px;
+    font-size: 0.9375rem;
+  }
+}
+.bildirim {
+  min-height: 1.55em;
+  margin-top: 12px;
+  color: var(--isik);
+}
+.metin {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--sonuk);
+  border-radius: 0;
+  background: var(--zemin-2);
+  resize: vertical;
+}

@@ -1,0 +1,44 @@
+.sahne {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.pencere {
+  position: absolute;
+  inset: 0;
+  --oy: 0.66;
+}
+.metin {
+  position: relative;
+  padding: calc(var(--ust-tam) + 34px) var(--kenar) 40px;
+  min-height: 100svh;
+  background: linear-gradient(180deg, rgb(14 28 33 / 0.86) 0, rgb(14 28 33 / 0.6) 46%, transparent 72%);
+}
+.metin p {
+  max-width: 26em;
+  margin-top: 20px;
+}
+.metin ul {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 22px;
+}
+.metin li:last-child {
+  margin-top: 16px;
+}
+@media (min-aspect-ratio: 1/1) {
+  .pencere {
+    --ox: 0.82;
+    --oy: 0.72;
+  }
+  .metin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(90deg, rgb(14 28 33 / 0.92) 0, rgb(14 28 33 / 0.62) 30%, transparent 56%);
+  }
+  .metin h1 {
+    max-width: 6.4em;
+  }
+}

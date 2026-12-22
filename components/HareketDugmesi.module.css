@@ -1,0 +1,51 @@
+.dugme {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  align-self: flex-start;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.kutu {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border: 1.5px solid var(--sonuk);
+  border-radius: 10px;
+}
+.kutu::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px auto 3.5px 3.5px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--sonuk);
+  transition: transform var(--sure-kisa) var(--egri);
+}
+.dugme[aria-pressed="true"] .kutu {
+  background: var(--isik);
+  border-color: var(--isik);
+}
+.dugme[aria-pressed="true"] .kutu::after {
+  background: var(--zemin);
+  transform: translateX(16px);
+}
+@media (hover: hover) {
+  .dugme:hover {
+    color: var(--isik);
+  }
+  .dugme:hover .kutu {
+    border-color: var(--isik);
+  }
+  .dugme[aria-pressed="false"]:hover .kutu::after {
+    background: var(--isik);
+    transform: translateX(4px);
+  }
+}
+.dugme[aria-disabled="true"] {
+  cursor: default;
+}
+.not {
+  color: var(--sonuk);
+}

@@ -1,0 +1,66 @@
+.imza {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--yazi);
+  white-space: nowrap;
+}
+.isaret {
+  flex: none;
+  align-self: center;
+}
+.ad {
+  position: relative;
+  font: 500 1.4375rem/1.12 var(--yazi-baslik);
+  letter-spacing: -0.035em;
+}
+.kavis {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 1px);
+  width: calc(100% + 4px);
+  max-width: none;
+  height: auto;
+}
+.kavis path {
+  stroke-dasharray: 1;
+}
+/* İmzaya uzanınca balkon kavisi ışıkla yeniden çizilir. */
+@media (hover: hover) {
+  :global(a:hover) .kavis path {
+    stroke: var(--isik);
+    animation: kavis-tekrar calc(var(--sure-yanma) * 0.7) var(--egri);
+  }
+}
+@keyframes kavis-tekrar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+:global(html[data-giris]) .kavis path {
+  animation: kavis-ciz calc(var(--sure-yanma) * 0.6) var(--egri) both;
+}
+.yapi {
+  margin-left: 2px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+}
+@media (max-width: 460px) {
+  .imza {
+    gap: 9px;
+  }
+  .isaret {
+    display: none;
+  }
+  .ad {
+    font-size: 1.3125rem;
+  }
+}
+
+@keyframes kavis-ciz {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

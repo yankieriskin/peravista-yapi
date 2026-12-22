@@ -1,0 +1,202 @@
+.surec {
+  --doseme: var(--defne);
+  padding: var(--bolum) var(--kenar);
+}
+.tanim {
+  position: absolute;
+}
+.baslik p {
+  max-width: 34ch;
+  margin-top: 20px;
+  color: #c3cdc4;
+}
+.cizim {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: var(--yazi);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+/* Kesik çizgi boyu en uzun parçadan büyük: kısa çizgiler erken, uzunlar sonra tamamlanır. */
+.cizim use {
+  stroke-dasharray: 720;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset var(--sure-cizgi) var(--egri),
+    opacity var(--sure-kisa) linear;
+}
+.cizim .p1 {
+  stroke: var(--bronz);
+  stroke-dasharray: 2000;
+}
+.p3 {
+  stroke: #c3cdc4;
+}
+.p4 {
+  stroke: var(--isik);
+}
+.cizim[data-asama="0"] use,
+.cizim[data-asama="1"] use:nth-child(n + 2),
+.cizim[data-asama="2"] use:nth-child(n + 3),
+.cizim[data-asama="3"] use:nth-child(n + 4) {
+  stroke-dashoffset: 720;
+  opacity: 0;
+}
+.cizim[data-asama="0"] .p1 {
+  stroke-dashoffset: 2000;
+}
+
+.gorsel {
+  display: none;
+}
+.adimlar {
+  margin-top: clamp(44px, 5vw, 80px);
+}
+.adimlar li {
+  position: relative;
+  padding: 0 0 clamp(52px, 6vw, 96px) 34px;
+}
+.adimlar li[data-son] {
+  padding-bottom: 0;
+}
+/* İlerleme: sönük bir hat, üstünde etkin adıma kadar yanan ışık. Telefonda dikey, masaüstünde yatay. */
+.adimlar li::before,
+.adimlar li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.65em;
+  bottom: -0.65em;
+  width: 1.5px;
+  background: #4d6d63;
+}
+.adimlar li::after {
+  background: var(--isik);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--sure-gecis) var(--egri);
+}
+.adimlar li[data-gecti]:has(+ li[data-gecti])::after {
+  transform: none;
+}
+.adimlar li[data-son]::before,
+.adimlar li[data-son]::after {
+  display: none;
+}
+.durak {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.62em;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #8ea69b;
+  border-radius: 50%;
+  background: var(--defne);
+  transition:
+    background-color var(--sure-kisa) var(--egri),
+    border-color var(--sure-kisa) var(--egri),
+    box-shadow var(--sure-yol) var(--egri);
+}
+.adimlar li[data-gecti] .durak {
+  border-color: var(--isik);
+  background: var(--isik);
+  box-shadow: 0 0 18px rgb(242 201 143 / 0.6);
+}
+.adimlar h3 {
+  font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.6875rem);
+  line-height: 1.18;
+  letter-spacing: -0.026em;
+}
+.soru {
+  margin-top: 12px;
+  color: var(--isik);
+  font: 400 clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem) / 1.4 var(--yazi-baslik);
+  letter-spacing: -0.012em;
+}
+.adimlar p:not(.soru) {
+  max-width: 46ch;
+  margin-top: 12px;
+}
+.sonraki {
+  color: #c3cdc4;
+}
+.sonraki span {
+  display: block;
+  color: #e0c09b; /* defne üstünde bronz yeterince okunmuyor */
+  font-weight: 500;
+}
+.kucuk {
+  max-width: 340px;
+  margin: 4px 0 18px;
+}
+.not {
+  max-width: 62ch;
+  margin-top: clamp(44px, 5vw, 80px);
+  color: #c3cdc4;
+}
+
+@media (min-width: 900px) {
+  .ust {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+  }
+  .baslik {
+    align-self: start;
+  }
+  .gorsel {
+    display: block;
+    justify-self: end;
+    width: min(100%, 74vh);
+    margin-top: calc(var(--bolum) * -0.35);
+  }
+  .adimlar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(22px, 2.6vw, 44px);
+    margin-top: clamp(18px, 2vw, 34px);
+  }
+  .adimlar li,
+  .adimlar li[data-son] {
+    padding: 36px 0 0;
+  }
+  .adimlar li::before,
+  .adimlar li::after {
+    inset: 5px calc(clamp(22px, 2.6vw, 44px) * -1) auto 0;
+    width: auto;
+    height: 1.5px;
+  }
+  .adimlar li::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .adimlar li[data-son]::before {
+    display: block;
+    right: calc(var(--kenar) * -1);
+  }
+  .durak {
+    top: 0;
+  }
+  .kucuk {
+    display: none;
+  }
+  .adimlar li > :not(.durak) {
+    transition: opacity var(--sure-gecis) var(--egri);
+  }
+}
+
+:global(html[data-hareket="az"]) .gorsel .cizim use,
+:global(html[data-hareket="az"]) .kucuk .cizim[data-asama="0"] use:nth-child(1) {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gorsel .cizim use {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

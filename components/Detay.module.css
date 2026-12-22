@@ -1,0 +1,186 @@
+.detay {
+  --doseme: var(--zemin-2);
+  display: grid;
+  padding-top: var(--bolum);
+}
+.metin {
+  padding: 0 var(--kenar);
+}
+.giris {
+  max-width: 34em;
+  margin-top: 20px;
+  color: var(--sonuk);
+}
+.liste {
+  margin-top: clamp(28px, 3vw, 48px);
+}
+.liste button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 26px 14px 0;
+  border-bottom: 1px solid var(--cizgi);
+  color: var(--sonuk);
+  font: 400 clamp(1.25rem, 1.05rem + 0.75vw, 1.6875rem) / 1.2 var(--yazi-baslik);
+  letter-spacing: -0.024em;
+  transition: color var(--sure-yol) var(--egri);
+}
+/* Seçili satırın altında ışık soldan yürür, sağda balkon kavisiyle döner. */
+.liste button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 18px;
+  border: solid var(--isik);
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 18px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--sure-gecis) var(--egri);
+  pointer-events: none;
+}
+.liste button[aria-selected="true"] {
+  color: var(--isik);
+}
+.liste button[aria-selected="true"]::after {
+  clip-path: inset(0);
+}
+.liste span {
+  transition: translate var(--sure-yol) var(--egri);
+}
+@media (hover: hover) {
+  .liste button:hover {
+    color: var(--isik);
+  }
+  .liste button:hover span {
+    translate: 6px 0;
+  }
+}
+.yanitlar {
+  min-height: 7.8em;
+  max-width: 34em;
+  padding-top: 24px;
+}
+.yanitlar p + p {
+  margin-top: 1em;
+}
+.pencere {
+  position: relative;
+  margin-top: 34px;
+}
+.cerceve {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #101c1b;
+}
+.kare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0s calc(var(--sure-gecis) * 2); /* yenisi açılana kadar altta bekler */
+}
+.kare[data-secili] {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+  animation: kavis-ac calc(var(--sure-gecis) * 2) cubic-bezier(0.5, 0, 0.15, 1);
+}
+/* Her ayrıntı kendi biçimiyle açılır: balkon kavisiyle, güneş kırıcı dikmeleriyle, giriş kapısından. */
+.kare:nth-child(2) {
+  --dilim: 9.3%;
+  mask-image: repeating-linear-gradient(90deg, #000 0 var(--dilim), transparent var(--dilim) 9%);
+}
+.kare:nth-child(2)[data-secili] {
+  animation-name: dikme-ac;
+}
+.kare:nth-child(3)[data-secili] {
+  animation-name: kapi-ac;
+}
+@property --dilim {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 9.3%;
+}
+@keyframes kavis-ac {
+  from {
+    clip-path: circle(0 at 100% 100%);
+  }
+  to {
+    clip-path: circle(145% at 100% 100%);
+  }
+}
+@keyframes dikme-ac {
+  from {
+    --dilim: 0%;
+  }
+  to {
+    --dilim: 9.3%;
+  }
+}
+@keyframes kapi-ac {
+  0% {
+    clip-path: inset(100% 44% 0 44%);
+  }
+  45% {
+    clip-path: inset(38% 44% 0 44%);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+.resim {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pencere figcaption {
+  position: absolute;
+  z-index: 2;
+  right: var(--kenar);
+  bottom: calc(var(--kavis) * 0.5 + 14px);
+  padding: 4px 10px;
+  background: rgb(19 33 31 / 0.78);
+  color: var(--yazi);
+  font-size: 0.9375rem;
+}
+/* Telefonda resim sekmelerin üstündedir: dokununca değişen şey göz önünde kalır. */
+@media (max-width: 899px) {
+  .metin {
+    display: contents;
+  }
+  .metin > * {
+    margin-inline: var(--kenar);
+  }
+  .liste,
+  .yanitlar {
+    order: 1;
+  }
+  .yanitlar {
+    padding-bottom: var(--bolum);
+  }
+}
+@media (min-width: 900px) {
+  .detay {
+    grid-template-columns: 42fr 58fr;
+    align-items: end;
+    padding-top: 0;
+  }
+  .metin {
+    align-self: center;
+    padding: var(--bolum) clamp(28px, 3.4vw, 64px) var(--bolum) var(--kenar);
+  }
+  .pencere {
+    margin: 0;
+  }
+  .pencere,
+  .cerceve {
+    height: 100%;
+  }
+  .cerceve {
+    aspect-ratio: auto;
+    min-height: min(100svh, 62vw);
+    border-top-right-radius: var(--kavis);
+  }
+}

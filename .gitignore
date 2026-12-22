@@ -1,0 +1,15 @@
+node_modules
+.next
+.next-*
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+test-sonuclari
+next-env.d.ts
+.DS_Store
+gorsel-atolyesi/sahne
+gorsel-atolyesi/*.json
+gorsel-atolyesi/*.ppm
+# Eski sürümlerin yedekleri yalnız bilgisayarda durur
+arsiv

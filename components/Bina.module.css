@@ -1,0 +1,45 @@
+.pencere {
+  container-type: size;
+  overflow: hidden;
+}
+/* Kare, pencereyi her oranda doldurur; bütün katmanlar aynı kutuyu paylaşır. */
+.kadraj {
+  --oran: 1.81452;
+  --en: calc(max(100cqw, 100cqh * var(--oran)) * var(--buyut, 1));
+  --boy: calc(var(--en) / var(--oran));
+  position: absolute;
+  left: calc((100cqw - var(--en)) * var(--ox, 0.5));
+  top: calc((100cqh - var(--boy)) * var(--oy, 0.5));
+  width: var(--en);
+  height: var(--boy);
+  transform: scale(var(--yakin, 1));
+  transform-origin: var(--odak, 74% 52%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .kadraj {
+    --oran: 0.458716;
+  }
+}
+@media (min-width: 641px) {
+  .kadraj[data-serit] {
+    --oran: 1.81452;
+  }
+}
+.bina {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--bina-kirp, none);
+}
+.katman {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+canvas.katman {
+  visibility: hidden;
+}
+canvas.katman[data-hazir] {
+  visibility: visible;
+}

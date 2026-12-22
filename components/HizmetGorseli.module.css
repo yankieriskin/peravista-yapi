@@ -1,0 +1,74 @@
+.gorsel {
+  position: relative;
+  height: min(128vw, 70svh);
+  margin: 0;
+}
+.goruntu,
+.dolu,
+.pencere {
+  position: absolute;
+  inset: 0;
+}
+.goruntu {
+  overflow: hidden;
+  background: #1d3b45;
+}
+.pencere {
+  --oy: 0.6;
+}
+/* Sayfanın zemini görüntüye karışır. */
+.goruntu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--zemin) 0, transparent 34%), linear-gradient(0deg, var(--zemin) 0, transparent 18%);
+  pointer-events: none;
+}
+.gorsel figcaption {
+  position: absolute;
+  right: var(--kenar);
+  bottom: calc(var(--kavis) * 0.5 + 12px);
+  color: var(--yazi);
+  font-size: 0.9375rem;
+}
+/* Çizim yerden yukarı, kat kat yükselir. */
+.yuksel {
+  animation: yuksel calc(var(--sure-cizgi) * 2.4) cubic-bezier(0.4, 0, 0.2, 1) 0.25s both;
+}
+@keyframes yuksel {
+  0% {
+    clip-path: inset(86% 0 0);
+  }
+  12% {
+    clip-path: inset(74% 0 0);
+  }
+  32% {
+    clip-path: inset(62% 0 0);
+  }
+  52% {
+    clip-path: inset(48% 0 0);
+  }
+  74% {
+    clip-path: inset(30% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .gorsel {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .pencere {
+    --ox: 0.82;
+    --oy: 0.72;
+  }
+  .goruntu::after {
+    background:
+      linear-gradient(0deg, var(--zemin) 0, transparent 24%),
+      linear-gradient(90deg, rgb(14 28 33 / 0.95) 0, rgb(14 28 33 / 0.78) 32%, transparent 60%),
+      linear-gradient(180deg, rgb(14 28 33 / 0.5) 0, transparent 22%);
+  }
+}

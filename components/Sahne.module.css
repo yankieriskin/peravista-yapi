@@ -1,0 +1,282 @@
+.sahne {
+  position: absolute;
+  inset: 0;
+}
+.goruntu {
+  /* Bina karenin tamamını kaplamaz; sınır yalnız binanın solu ile sağı arasında gezer. */
+  --sol: 48.9%;
+  --tam: 48%;
+  --yer: calc(var(--sol) + var(--tam) * var(--ayrim) / 100);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1d3b45;
+}
+.goruntu[data-gecis] {
+  transition: --ayrim var(--sure-gecis) var(--egri);
+}
+.pencere {
+  position: absolute;
+  inset: 0;
+  --ox: 0.82;
+  --oy: 0.72;
+  --bina-kirp: inset(0 0 0 calc(var(--yer) * min(1, var(--ayrim))));
+}
+.cizim {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((100% - var(--yer)) * min(1, 100 - var(--ayrim))) 0 0);
+}
+.goruntu[data-tek] {
+  --bina-kirp: none;
+}
+.yuzey {
+  position: absolute;
+  inset-block: 0;
+  left: var(--sol);
+  width: var(--tam);
+  /* Dikey kaydırma tarayıcıda kalır; yatay hareket sınırı taşır. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
+}
+.sinir {
+  position: absolute;
+  top: 8%;
+  bottom: 10%;
+  left: calc(var(--ayrim) * 1%);
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: linear-gradient(transparent, var(--isik) 16%, var(--isik) 88%, transparent);
+  pointer-events: none;
+}
+.tutamac {
+  position: absolute;
+  top: 74.4%;
+  left: calc(var(--ayrim) * 1%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1.5px solid var(--isik);
+  border-radius: 50%;
+  background: var(--zemin);
+  color: var(--isik);
+  pointer-events: none;
+}
+.aralik {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  outline: none; /* odak, görünen tutamaçta gösterilir */
+  pointer-events: none;
+}
+.aralik::-webkit-slider-runnable-track {
+  background: none;
+}
+.aralik::-webkit-slider-thumb {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  appearance: none;
+}
+.aralik::-moz-range-track {
+  background: none;
+}
+.aralik::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+}
+.aralik:focus-visible ~ .tutamac {
+  outline: 3px solid var(--yazi);
+  outline-offset: 3px;
+}
+/* Yazının arkasındaki akşam: soldan ve alttan koyulaşır, binaya değmez. */
+.perde {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--zemin) 0, rgb(19 33 31 / 0.86) 9%, rgb(19 33 31 / 0.3) 17%, transparent 27%),
+    linear-gradient(90deg, rgb(14 28 33 / 0.86) 0, rgb(14 28 33 / 0.62) 26%, transparent 53%),
+    linear-gradient(180deg, rgb(14 28 33 / 0.5) 0, transparent 22%);
+  pointer-events: none;
+}
+
+.serit {
+  position: absolute;
+  right: var(--kenar);
+  bottom: calc(var(--kavis) * 0.5 + 10px);
+  left: 46%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px clamp(18px, 2.2vw, 40px);
+  font-size: 0.9375rem;
+}
+.dugmeler,
+.isiklar {
+  display: flex;
+  gap: 4px;
+}
+.serit button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--sonuk);
+  transition: color var(--sure-kisa) var(--egri);
+}
+/* Seçili görünümün altında balkon kavisi */
+.dugmeler button::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px 7px 10px;
+  height: 8px;
+  border: solid var(--isik);
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 8px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--sure-yol) var(--egri);
+}
+.dugmeler button[aria-pressed="true"] {
+  color: var(--yazi);
+}
+.dugmeler button[aria-pressed="true"]::after {
+  clip-path: inset(0);
+}
+.pencereSimge {
+  width: 13px;
+  height: 18px;
+  border: 1.3px solid currentColor;
+  background: linear-gradient(90deg, transparent calc(50% - 0.6px), currentColor 0 calc(50% + 0.6px), transparent 0);
+  transition:
+    background-color var(--sure-yol) var(--egri),
+    box-shadow var(--sure-yol) var(--egri);
+}
+[data-yanik] > .pencereSimge {
+  border-color: var(--zemin);
+  background-color: var(--isik);
+  color: var(--zemin);
+  box-shadow: 0 0 0 1px var(--isik), 0 0 14px rgb(242 201 143 / 0.55);
+}
+@media (hover: hover) {
+  .serit button:hover {
+    color: var(--isik);
+  }
+  .dugmeler button:hover::after {
+    clip-path: inset(0);
+  }
+  .isiklar button:hover .pencereSimge {
+    box-shadow: 0 0 0 1px var(--isik), 0 0 22px rgb(242 201 143 / 0.85);
+  }
+}
+.kisa {
+  display: none;
+}
+.not {
+  margin-right: auto;
+  color: var(--sonuk);
+}
+@media (max-width: 1239px) and (min-aspect-ratio: 1/1) {
+  .etiket {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .goruntu {
+    --sol: 0%;
+    --tam: 89%;
+  }
+  .pencere {
+    --ox: 0.5;
+    --oy: 0.6;
+  }
+  .sinir {
+    top: 43%;
+    bottom: 18%;
+  }
+  .tutamac {
+    top: 52%;
+  }
+  .perde {
+    background:
+      linear-gradient(0deg, var(--zemin) 0, var(--zemin) 14%, rgb(19 33 31 / 0.78) 30%, transparent 44%),
+      linear-gradient(180deg, rgb(14 28 33 / 0.72) 0, rgb(14 28 33 / 0.5) 30%, transparent 48%);
+  }
+  .serit {
+    left: var(--kenar);
+    bottom: calc(var(--kavis) * 0.5 + 8px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  .dugmeler {
+    order: -2;
+    margin-left: -10px;
+  }
+  .isiklar {
+    order: -1;
+    margin-right: -10px;
+  }
+  .not {
+    grid-column: 1 / -1;
+    line-height: 1.3;
+  }
+  /* Dar ekranda simgenin altında tek söz durur. */
+  .isiklar button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 6px;
+    line-height: 1.1;
+  }
+  .isiklar .pencereSimge {
+    height: 16px;
+  }
+  .kisa {
+    display: block;
+    font-size: 0.8125rem;
+  }
+  .etiket {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Tablet dik: yazı gökte kalsın, bina onun altından başlasın. */
+@media (max-aspect-ratio: 1/1) and (min-width: 641px) {
+  .pencere {
+    --oy: 0.31;
+  }
+  .sinir {
+    top: 36%;
+  }
+  .tutamac {
+    top: 47%;
+  }
+  .perde {
+    background:
+      linear-gradient(0deg, var(--zemin) 0, var(--zemin) 9%, rgb(19 33 31 / 0.82) 20%, transparent 32%),
+      linear-gradient(180deg, rgb(14 28 33 / 0.6) 0, rgb(14 28 33 / 0.4) 30%, transparent 44%);
+  }
+}

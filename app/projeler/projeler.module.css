@@ -1,0 +1,38 @@
+.sayfa {
+  display: grid;
+  gap: clamp(28px, 3.4vw, 56px);
+  justify-items: start;
+  padding: calc(var(--ust-tam) + clamp(40px, 6vw, 96px)) var(--kenar) var(--bolum);
+}
+.ozet {
+  max-width: 60ch;
+}
+.liste,
+.kunye {
+  width: 100%;
+  border-top: 1.5px solid var(--yazi);
+}
+.liste a,
+.kunye div {
+  display: grid;
+  gap: 6px 24px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--cizgi);
+  text-decoration: none;
+}
+.kunye dt {
+  color: var(--sonuk);
+}
+.sayfa figure img {
+  height: auto;
+}
+.sayfa figcaption {
+  margin-top: 10px;
+  color: var(--sonuk);
+}
+@media (min-width: 900px) {
+  .liste a,
+  .kunye div {
+    grid-template-columns: 1fr 2fr;
+  }
+}

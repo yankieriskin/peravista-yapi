@@ -1,0 +1,177 @@
+/* ---- açılış: tam ekran sahne, yazı sol gökte, yollar kaldırımda */
+.acilis {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding-bottom: calc(var(--kavis) * 0.5 + 8px);
+}
+.metin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: calc(var(--ust-tam) + 10px) var(--kenar) 66px;
+  pointer-events: none; /* arkadaki sahne sürüklenebilsin */
+}
+.metin a {
+  pointer-events: auto;
+}
+.ustSatir {
+  color: var(--bronz);
+  font-size: 1rem;
+}
+.baslik {
+  margin-top: clamp(8px, 1.4vw, 22px);
+  font-size: clamp(2.5rem, 0.62rem + 9.2vw, 5.5rem);
+  line-height: 1;
+}
+.baslik span,
+.baslik em {
+  display: block;
+  white-space: nowrap;
+}
+.baslik em {
+}
+/* İleride denenecek uzun başlıklar için */
+.baslik[data-uzun] {
+  font-size: clamp(2rem, 1rem + 3.4vw, 3.75rem);
+}
+.baslik[data-uzun] :is(span, em) {
+  white-space: normal;
+}
+/* Başlığın ikinci satırı ilk pencereyle birlikte yanar. */
+:global(html[data-giris]) .baslik em {
+  animation: yazi-yan calc(var(--sure-yanma) * 1.2) linear both;
+}
+@keyframes yazi-yan {
+  0% {
+    color: #6f827c;
+  }
+  14% {
+    color: var(--isik-parlak);
+  }
+  28% {
+    color: #a08f70;
+  }
+}
+.altMetin {
+  max-width: 27em;
+  margin-top: clamp(10px, 1.6vw, 26px);
+}
+.yollar {
+  width: 100%;
+  border-top: 1px solid rgb(237 230 216 / 0.32);
+}
+.yollar a {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(34px, 3.2vw, 50px) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 60px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(237 230 216 / 0.32);
+  text-decoration: none;
+  transition:
+    color var(--sure-yol) var(--egri),
+    padding var(--sure-yol) var(--egri);
+}
+.yollar a > * {
+  position: relative;
+}
+.no {
+  color: var(--bronz);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--sure-kisa) var(--egri);
+}
+.yolAdi {
+  font: 400 clamp(1.3125rem, 1.05rem + 0.9vw, 1.75rem) / 1.2 var(--yazi-baslik);
+  letter-spacing: -0.025em;
+}
+@media (max-width: 379px) {
+  .yolAdi {
+    font-size: 1.1875rem; /* 360 px’de ikinci yol tek satırda kalsın */
+  }
+}
+/* Satıra ışık soldan dolar, ok ilerler. */
+.yollar a::before {
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+  background: var(--isik);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--sure-gecis) var(--egri);
+}
+.yollar svg {
+  color: var(--isik);
+  transition:
+    transform var(--sure-yol) var(--egri),
+    color var(--sure-kisa) var(--egri);
+}
+.yollar a:focus-visible,
+.yollar a:active {
+  color: var(--zemin);
+}
+.yollar a:is(:focus-visible, :active)::before {
+  transform: none;
+}
+.yollar a:is(:focus-visible, :active) :is(.no, svg) {
+  color: var(--zemin);
+}
+@media (hover: hover) {
+  .yollar a:hover {
+    color: var(--zemin);
+  }
+  .yollar a:hover::before {
+    transform: none;
+  }
+  .yollar a:hover :is(.no, svg) {
+    color: var(--zemin);
+  }
+  .yollar a:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .metin {
+    width: min(48%, 700px);
+    box-sizing: content-box;
+    padding: clamp(96px, 17svh, 190px) 0 clamp(34px, 6svh, 64px) var(--kenar);
+  }
+  .baslik {
+    font-size: clamp(3rem, min(6.2vw, 13.4svh), 6.375rem);
+  }
+  .yollar {
+    max-width: 520px;
+  }
+  .yollar a {
+    min-height: clamp(56px, 8.6svh, 78px);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .metin {
+    padding-top: 84px;
+  }
+}
+
+/* ---- sık sorulanlar */
+.sik {
+  row-gap: 30px;
+  padding-block: var(--bolum) calc(var(--bolum) * 0.8);
+}
+.sik h2,
+.sikListe {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .sik h2 {
+    grid-column: 1 / 5;
+    max-width: 6em;
+  }
+  .sikListe {
+    grid-column: 6 / -1;
+  }
+}

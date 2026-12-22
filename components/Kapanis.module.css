@@ -1,0 +1,89 @@
+.kapanis {
+  position: relative;
+  display: grid;
+  min-height: max(620px, 100svh);
+  overflow: hidden;
+  background: #11262f;
+}
+.gorsel,
+.yanik {
+  position: absolute;
+  inset: 0;
+}
+.resim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 100%;
+}
+/* Kamera, bölüm geçerken binanın dibinden yukarı kalkar; hareketi kaydırma verir. */
+@supports (animation-timeline: view()) {
+  :global(html[data-hareket="tam"]) .kapanis {
+    view-timeline: --kapanis block;
+  }
+  :global(html[data-hareket="tam"]) .resim {
+    animation: yuksel linear both;
+    animation-timeline: --kapanis;
+    animation-range: entry 0% contain 100%;
+  }
+}
+@keyframes yuksel {
+  from {
+    transform: scale(1.16) translateY(-5%);
+  }
+  to {
+    transform: none;
+  }
+}
+.gorsel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--onceki, var(--zemin)) 0, transparent 26%), linear-gradient(0deg, var(--zemin) 0, transparent 14%);
+}
+:global(html[data-hareket="tam"]) .kapanis:not([data-gorundu]) .yanik {
+  opacity: 0;
+}
+:global(html[data-hareket="tam"]) .kapanis[data-gorundu] .yanik {
+  animation: balkon-yan calc(var(--sure-yanma) * 1.6) linear both;
+}
+@keyframes balkon-yan {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  24% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.metin {
+  position: relative;
+  justify-self: center;
+  padding: clamp(96px, 13svh, 150px) var(--kenar) 0;
+  text-align: center;
+}
+.metin h2 {
+  max-width: 12.5em;
+  margin-inline: auto;
+}
+.metin :global(.dugme) {
+  margin-top: clamp(28px, 2.8vw, 44px);
+  text-align: left;
+}
+.not {
+  position: absolute;
+  right: var(--kenar);
+  bottom: 18px;
+  color: var(--yazi);
+  font-size: 0.9375rem;
+}

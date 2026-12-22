@@ -1,0 +1,66 @@
+.liste {
+  border-top: 1px solid var(--cizgi);
+}
+.oge {
+  border-bottom: 1px solid var(--cizgi);
+  interpolate-size: allow-keywords;
+}
+.oge summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 20px;
+  min-height: 82px;
+  padding-block: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.oge summary::-webkit-details-marker {
+  display: none;
+}
+.oge h3 {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4375rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.arti {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  color: var(--isik);
+}
+.arti::before,
+.arti::after {
+  content: "";
+  position: absolute;
+  inset: 11.25px 3px auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--sure-kisa) var(--egri);
+}
+.arti::after {
+  transform: rotate(90deg);
+}
+.oge[open] .arti::after {
+  transform: rotate(0deg);
+}
+.oge p {
+  max-width: 60ch;
+  padding: 2px 44px 26px 0;
+  color: var(--sonuk);
+}
+.oge::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--sure-kisa) var(--egri),
+    content-visibility var(--sure-kisa) allow-discrete;
+}
+.oge[open]::details-content {
+  height: auto;
+}
+@media (hover: hover) {
+  .oge summary:hover h3 {
+    color: var(--isik);
+  }
+}
