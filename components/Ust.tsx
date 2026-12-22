@@ -2,103 +2,60 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import type { HizmetTuru } from "@/icerik/hizmetler";
-import { useKonumuKoru } from "@/lib/kancalar";
+import { useEffect, useRef } from "react";
+import { kurum } from "@/icerik/kurum";
+import { metin } from "@/icerik/metin";
 import { sade } from "@/lib/yol";
-import { HareketDugmesi } from "./HareketDugmesi";
-import { Imza } from "./Imza";
-import { Ok } from "./Ok";
+import { GorusmeBaglantisi } from "./GorusmeBaglantisi";
+import { Isaret, LogoYazisi } from "./Logo";
 import s from "./Ust.module.css";
 
-export type MenuOgesi = { ad: string; yol: string; konu?: HizmetTuru };
+/** Çubuğun yüksekliği (px); globals.css içindeki --ust ile aynı */
+const BOY = 64;
 
-export function Ust({ menu }: { menu: readonly MenuOgesi[] }) {
-  const yol = sade(usePathname());
-  useKonumuKoru(yol);
-  const [acik, setAcik] = useState(false);
-  const dugme = useRef<HTMLButtonElement>(null);
-  const konu = menu.find((m) => m.yol === yol)?.konu;
-  const gorusme = konu ? `/iletisim?konu=${konu}` : "/iletisim";
-  const iletisimde = yol === "/iletisim";
-
-  // Menü açıkken arkadaki içerik odak almaz; Escape kapatır ve odağı düğmeye geri verir.
+/**
+ * Üst çubuk. Sayfa kayar kaymaz koyu zemini gelir: beyaz yazı lambanın üstüne binmez. Sayfanın sonunda kalkar: son lambanın ışığı kesilmez.
+ * Bir lamba (tavandaki ya da sondaki) ekrandayken işaret odur, buradaki söner. Ekranda aynı işi yapan bir düğme varken çubuktaki düğme de söner.
+ */
+export function Ust() {
+  const yol = sade(usePathname()), ref = useRef<HTMLElement>(null), bas = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (!acik) return;
-    const arka = document.querySelectorAll<HTMLElement>("main, footer");
-    arka.forEach((e) => (e.inert = true));
-    const tus = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setAcik(false);
-      dugme.current?.focus();
+    const ust = ref.current!, gozculer: IntersectionObserver[] = [];
+    /** Ögelerden biri ekranın `pay` ile kırpılmış alanındayken çubuğa `ad` niteliğini yazar; `butun`: yalnız tamamı görünürken. */
+    const izle = (ad: string, ogeler: ArrayLike<Element>, pay = "0px", butun = false) => {
+      const icerde = new Set<Element>();
+      const g = new IntersectionObserver((kayitlar) => {
+        for (const k of kayitlar) icerde[k.isIntersecting && (!butun || k.intersectionRatio > 0.99) ? "add" : "delete"](k.target);
+        ust.toggleAttribute(ad, icerde.size > 0);
+      }, { rootMargin: pay, threshold: [0, 1] });
+      if (!ogeler.length) ust.removeAttribute(ad);
+      for (const o of Array.from(ogeler)) g.observe(o);
+      gozculer.push(g);
     };
-    const genis = matchMedia("(min-width: 1220px)");
-    const kapat = () => genis.matches && setAcik(false);
-    addEventListener("keydown", tus);
-    genis.addEventListener("change", kapat);
-    return () => {
-      arka.forEach((e) => (e.inert = false));
-      removeEventListener("keydown", tus);
-      genis.removeEventListener("change", kapat);
-    };
-  }, [acik]);
-
-  const secili = (hedef: string) => (hedef === yol ? ("page" as const) : undefined);
+    const sec = (secici: string) => document.querySelectorAll(secici);
+    izle("data-tepede", [bas.current!]);
+    izle("data-lamba", sec("[data-lamba-payi], [data-dip] [data-yanar]"), `-${BOY}px 0px -14% 0px`);
+    izle("data-dugmede", sec("[data-tepe] a.dugme, [data-dip] a.dugme"), `-${BOY + 24}px 0px 0px 0px`);
+    // Çubuğun altında yalnız son bölümün boşluğu varsa: bölüm ekranın tepesine varmış, lambası çubuğun altında bütün
+    izle("data-dipte", sec("[data-dip]"), "0px 0px -100% 0px");
+    izle("data-butun", sec("[data-dip] [data-yanar]"), `-${BOY}px 0px 0px 0px`, true);
+    return () => gozculer.forEach((g) => g.disconnect());
+  }, [yol]);
 
   return (
-    <header className={s.ust} data-acik={acik || undefined} data-yazdirma="gizle">
-      <div className={s.ic}>
-        <Link href="/" className={s.logo} onClick={() => setAcik(false)}>
-          <Imza />
-          <span className="yalniz-okuyucu">, ana sayfa</span>
+    <>
+      <span ref={bas} className={s.bas} aria-hidden="true" />
+      <header ref={ref} className={s.ust} data-gecis="ust" data-tepede data-lamba={yol === "/" || undefined} data-dugmede={yol === "/" || undefined}>
+        <Link href="/" className={s.logo} aria-label={`${kurum.ad}, ana sayfa`}>
+          <Isaret kimlik="ust" cizilen className={s.isaret} />
+          <LogoYazisi className={s.ad} />
         </Link>
-
-        <nav className={s.menu} aria-label="Ana menü">
-          <ul>
-            {menu.map((m) => (
-              <li key={m.yol}>
-                <Link href={m.yol} aria-current={secili(m.yol)}>
-                  {m.ad}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <Link href={gorusme} className={`dugme ${s.gorusme}`} aria-current={iletisimde ? "page" : undefined} onClick={() => setAcik(false)}>
-          <span className={s.uzun}>Ön görüşme iste</span>
-          <span className={s.kisa}>Görüşme iste</span>
-        </Link>
-
-        <button
-          ref={dugme}
-          type="button"
-          className={s.dugme}
-          aria-expanded={acik}
-          aria-controls="dar-menu"
-          data-js-gerek
-          onClick={() => setAcik((a) => !a)}
-        >
-          <span className="yalniz-okuyucu">{acik ? "Menüyü kapat" : "Menüyü aç"}</span>
-          <span className={s.cizgiler} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div id="dar-menu" className={s.dar} hidden={!acik}>
-        <nav aria-label="Menü">
-          <ul>
-            {menu.map((m) => (
-              <li key={m.yol}>
-                <Link href={m.yol} aria-current={secili(m.yol)} onClick={() => setAcik(false)}>
-                  {m.ad}
-                  <Ok />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <HareketDugmesi />
-      </div>
-    </header>
+        {yol !== "/iletisim" && (
+          <span className={s.dugme}>
+            <GorusmeBaglantisi className="dugme ince">{metin.gorusme}</GorusmeBaglantisi>
+          </span>
+        )}
+      </header>
+    </>
   );
 }

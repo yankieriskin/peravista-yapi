@@ -14,3 +14,11 @@ export function telefonuDuzelt(ham: string): string | null {
   else if (rakam.startsWith("0") && rakam.length === 11) rakam = rakam.slice(1);
   return /^(?:[2-5]\d{9}|850\d{7})$/.test(rakam) ? `+90${rakam}` : null;
 }
+
+/** Türkiye numarası doğru başlıyor ama rakamı mı eksik? Hata yazısı buna göre seçilir. */
+export function telefonEksik(ham: string): boolean {
+  const metin = ham.trim(), rakam = metin.replace(/\D/g, "");
+  if (/[^\d+\s().\-/]/.test(metin) || (/^(?:\+|00)/.test(metin) && !/^(?:00)?90/.test(rakam))) return false;
+  const no = rakam.replace(/^(?:00)?90|^0/, "");
+  return no.length < 10 && /^[2-58]/.test(no);
+}

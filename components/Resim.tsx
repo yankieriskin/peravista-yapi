@@ -1,56 +1,42 @@
-import type { Gorsel, Ikili } from "@/icerik/gorseller";
-import { DIKEY, dizi, yedek } from "@/lib/gorsel";
+import { kareYolu, kaynaklar, type Kare } from "@/lib/gorsel";
 
 type Ozellik = {
-  kaynak: Ikili | Gorsel;
-  /** Hareketi azaltan cihazlarda bunun yerine görünür */
-  sakin?: Ikili;
+  /** Varsayılan (telefon) kare */
+  kare: Kare;
   sizes: string;
-  sizesDikey?: string;
-  /** Dikey karenin kullanılacağı ekranlar */
-  dikey?: string;
+  /** Başka ekran biçiminde kullanılacak kare */
+  genis?: { kare: Kare; kosul: string; sizes: string };
   oncelikli?: boolean;
   alt: string;
   className?: string;
-  katman?: string;
-  imgRef?: React.Ref<HTMLImageElement>;
-  onError?: () => void;
+  ref?: React.Ref<HTMLImageElement>;
+  /** Resim çizilmeye hazır olunca */
+  geldi?: () => void;
 };
 
-const Kaynaklar = ({ g, media, sizes }: { g: Gorsel; media?: string; sizes: string }) => (
-  <>
-    <source media={media} type="image/avif" srcSet={dizi(g, "avif")} sizes={sizes} width={g.en} height={g.boy} />
-    <source media={media} type="image/webp" srcSet={dizi(g, "webp")} sizes={sizes} width={g.en} height={g.boy} />
-  </>
-);
-
-/** Hazır akşam karesi. Yatay ve dikey ekran için ayrı kadraj seçer. */
-export function Resim({ kaynak, sakin, sizes, sizesDikey = "100vw", dikey = DIKEY, oncelikli, alt, className, katman, imgRef, onError }: Ozellik) {
-  const genis = "genis" in kaynak ? kaynak.genis : kaynak;
-  const SAKIN = "(prefers-reduced-motion: reduce)";
+/** Hazır oda karesi: AVIF ve WebP, telefona ve geniş ekrana ayrı kadraj. */
+export function Resim({ kare, sizes, genis, oncelikli, alt, className, ref, geldi }: Ozellik) {
   return (
     <picture>
-      {sakin && (
-        <>
-          <Kaynaklar g={sakin.dikey} media={`${SAKIN} and ${dikey}`} sizes={sizesDikey} />
-          <Kaynaklar g={sakin.genis} media={SAKIN} sizes={sizes} />
-        </>
-      )}
-      {"dikey" in kaynak && <Kaynaklar g={kaynak.dikey} media={dikey} sizes={sizesDikey} />}
-      <Kaynaklar g={genis} sizes={sizes} />
+      {genis &&
+        (["avif", "webp"] as const).map((u) => (
+          <source key={u} media={genis.kosul} type={`image/${u}`} srcSet={kaynaklar(genis.kare, u)} sizes={genis.sizes} width={genis.kare.en} height={genis.kare.boy} />
+        ))}
+      <source type="image/avif" srcSet={kaynaklar(kare, "avif")} sizes={sizes} />
       <img
-        ref={imgRef}
-        src={yedek(genis)}
-        width={genis.en}
-        height={genis.boy}
+        ref={ref}
+        src={kareYolu(kare.ad, kare.enler[1] ?? kare.enler[0]!, "webp")}
+        srcSet={kaynaklar(kare, "webp")}
+        sizes={sizes}
+        width={kare.en}
+        height={kare.boy}
         alt={alt}
         className={className}
         loading={oncelikli ? "eager" : "lazy"}
         fetchPriority={oncelikli ? "high" : "auto"}
-        decoding="async"
+        decoding={oncelikli ? "sync" : "async"} // büyük oda yazıyla aynı karede gelir
+        onLoad={geldi}
         draggable={false}
-        data-katman={katman}
-        onError={onError}
       />
     </picture>
   );

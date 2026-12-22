@@ -1,0 +1,15 @@
+# ad|sahne|malzemeler|pozlama
+ocak-1|ocak||2.7
+mutfak-1|mutfak||1.95
+banyo-1|banyo||1.9
+yatak-1|yatak||2.2
+degisim-0|eski|kam=kose kapali=yok|1.6
+degisim-1|mutfak|kam=kose kapali=yok|1.95
+ocak-2|ocak|ahsap=mese tas=mermer koltuk=ketenKoyu|2.3
+ocak-3|ocak|ahsap=siyahMese tas=siyahMermer koltuk=deri koltuk2=deri|3.4
+mutfak-2|mutfak|cephe=mese tas=traverten|1.7
+mutfak-3|mutfak|cephe=siyahMese tas=siyahMermer tabure=deri|2.65
+banyo-2|banyo|tas=mermer dolap=mese karo=karoKrem|1.5
+banyo-3|banyo|karo=karoToprak dolap=cevizKoyu|1.9
+yatak-2|yatak|ahsap=mese baslik=ketenYesil vurgu=ketenKrem sal=orguYesil|2.2
+yatak-3|yatak|ahsap=siyahMese baslik=ketenGri vurgu=deri sal=orguKoyu|2.4

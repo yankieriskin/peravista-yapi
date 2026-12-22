@@ -27,7 +27,11 @@ const ayar: NextConfig = {
   env: { NEXT_PUBLIC_KOK_YOL: pages?.pathname ?? "", PERAVISTA_KOK: pages?.origin ?? "" },
   poweredByHeader: false,
   devIndicators: false,
+  // Geliştirirken aynı ev ağındaki telefondan da bakılabilsin (son satır iPhone kişisel erişim noktası).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.20.10.*"],
   turbopack: { root: import.meta.dirname },
+  // Önceki sürümün sayfaları tek sayfada toplandı.
+  redirects: pages ? undefined : async () => ["/kat-karsiligi", "/daire-ici-tadilat", "/kentsel-donusum", "/projeler"].map((source) => ({ source, destination: "/", permanent: false })),
   // Sunucusuz kopyada başlık gönderilemez.
   headers: pages ? undefined : async () => {
     return [
@@ -42,7 +46,7 @@ const ayar: NextConfig = {
           ...(yayinda ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
-      { source: "/peravista/:dosya*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      { source: "/pv/:dosya*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
     ];
   },
 };

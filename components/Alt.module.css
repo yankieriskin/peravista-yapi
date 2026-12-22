@@ -1,49 +1,40 @@
+/* Not solda, düğme sağda; şirket bilgisi gelince telefonda üstte kendi satırını, geniş ekranda soldaki sütunu alır. */
 .alt {
-  row-gap: 36px;
-  padding-block: clamp(44px, 5vw, 76px);
-  background: var(--zemin);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px var(--kenar) max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cizgi);
+  color: var(--duman);
+  font-size: 0.9375rem;
 }
-.alt > * {
-  grid-column: 1 / -1;
-}
-.kimlik p {
-  margin-top: 26px;
-  color: var(--sonuk);
+.not {
+  flex: 1 1 11.25rem; /* dar telefonda düğme alta iner, not iki satırda biter */
 }
 .adres {
   display: grid;
-  gap: 4px;
-  margin-top: 16px;
+  flex: 0 0 100%;
+  justify-items: start;
   font-style: normal;
 }
 .adres a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: #fff;
 }
-.menu a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  text-decoration-line: none;
-}
-@media (hover: hover) {
-  .menu a:hover {
-    color: var(--isik);
-    text-decoration: underline;
-    text-decoration-color: var(--bronz);
-    text-underline-offset: 6px;
+@media (min-width: 800px) {
+  .alt {
+    gap: 8px 48px;
+    padding-block: 19px;
   }
-}
-@media (min-width: 900px) {
-  .alt .kimlik {
-    grid-column: 1 / 7;
+  .adres {
+    flex: none;
   }
-  .alt .menu {
-    grid-column: 7 / 10;
-  }
-  .alt .tercih {
-    grid-column: 10 / -1;
+  /* Görüşme sayfasında (globals.css, data-yarim) alt bilgi sağ yarıdadır ve formla aynı yerde biter (app/iletisim/page.module.css). */
+  :global(main[data-yarim]) + .alt {
+    padding-right: max(var(--kenar), 100% * 10 / 21 - 760px + var(--kenar));
   }
 }

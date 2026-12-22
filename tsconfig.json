@@ -37,11 +37,14 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-yayin/types/**/*.ts",
-    ".next-yayin/dev/types/**/*.ts"
+    ".next-yayin/dev/types/**/*.ts",
+    ".next-ac/types/**/*.ts",
+    ".next-ac/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "gorsel-atolyesi",
-    ".next-yayin"
+    ".next-yayin",
+    ".next-ac"
   ]
 }

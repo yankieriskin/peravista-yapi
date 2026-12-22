@@ -1,4 +1,4 @@
-import { SonukKat } from "@/components/SonukKat";
+import { BosOda } from "@/components/BosOda";
 import { kurum } from "@/icerik/kurum";
 
 export const metadata = { title: `Sayfa bulunamadı | ${kurum.ad}`, robots: { index: false, follow: false } };
@@ -6,7 +6,7 @@ export const metadata = { title: `Sayfa bulunamadı | ${kurum.ad}`, robots: { in
 export default function Bulunamadi() {
   return (
     <main id="icerik">
-      <SonukKat />
+      <BosOda />
     </main>
   );
 }

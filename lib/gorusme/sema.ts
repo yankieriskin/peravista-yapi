@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { telefonuDuzelt } from "@/lib/telefon";
-import { konular, mesajlar } from "./tipler";
+import { konular, mesajlar, secimler, telefonMesaji } from "./tipler";
 
 const kisaMetin = (en: number) =>
   z
@@ -22,13 +22,14 @@ export const gorusmeSemasi = z.strictObject({
     .transform((ham, ctx) => {
       const no = telefonuDuzelt(ham);
       if (!no) {
-        ctx.addIssue({ code: "custom", message: mesajlar.telefonHatali });
+        ctx.addIssue({ code: "custom", message: telefonMesaji(ham) ?? mesajlar.telefonHatali });
         return z.NEVER;
       }
       return no;
     }),
   ad: kisaMetin(80),
-  yer: kisaMetin(80),
+  /** Sitede beğenilen oda; yalnız listedeki değerler */
+  secim: z.union([z.literal(""), z.enum(secimler)]).default(""),
   /** Aynı talebin yeniden denemesi CRM’de tek kayıt olsun diye */
   istekNo: z.uuid().optional(),
   /** Görünmez alan: insanlar boş bırakır */

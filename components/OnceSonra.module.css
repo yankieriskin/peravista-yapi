@@ -1,0 +1,177 @@
+.bolum {
+  padding-top: var(--bolum);
+}
+.baslik {
+  padding: 0 var(--kenar) 24px;
+}
+.kutu {
+  --yer: 50%;
+  position: relative;
+  height: min(133.333vw, max(min(100vw, 100svh - var(--ust) - 24px), 100svh - var(--ust) - 76px)); /* başlık ve resim birlikte ekrana sığar */
+  overflow: clip;
+  background: #0d0d0e;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 700px) {
+  .kutu {
+    height: min(133.333vw, 100svh - var(--ust) - 96px);
+  }
+}
+.kutu img,
+.yeni,
+.tuval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.kutu img {
+  transform: scale(1.03);
+}
+.yeni {
+  clip-path: inset(0 0 0 var(--yer));
+}
+.tuval {
+  visibility: hidden;
+}
+.kutu[data-canli] .tuval {
+  visibility: visible;
+}
+.kutu:not([data-canli])::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--yer);
+  width: 2px;
+  background: #fff;
+}
+/* Üst ve alt yazıların arkası hafifçe kararır: açık renkli dolabın önünde de okunurlar. */
+.kutu::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.56) 0, rgb(0 0 0 / 0.42) 40px, rgb(0 0 0 / 0) 116px),
+    linear-gradient(to top, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.36) 34px, rgb(0 0 0 / 0) 96px);
+  pointer-events: none;
+}
+.tutamak {
+  position: absolute;
+  z-index: 2;
+  top: calc(55% - 22px);
+  left: clamp(10px, calc(var(--yer) - 22px), calc(100% - 54px));
+  pointer-events: none;
+}
+.tutamak svg {
+  position: relative;
+  background: #fff;
+  transition: transform 180ms var(--cik);
+}
+.tutamak path {
+  transition: transform 220ms var(--cik);
+}
+/* İlk dokunuşa kadar kolun yanında durur; ışık gibi açılır, ışık gibi kapanır. */
+.ipucu {
+  position: absolute;
+  inset: 0 auto 0 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 14px;
+  background: #000;
+  font-weight: 500;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 180ms ease-out;
+}
+.kutu[data-ipucu] .ipucu {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: clip-path 420ms var(--cik) 120ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kutu:hover .tutamak path {
+    transform: translateX(-3px);
+  }
+  .kutu:hover .tutamak path + path {
+    transform: translateX(3px);
+  }
+  .kutu:not([data-ipucu]):hover .tutamak svg {
+    transform: scale(1.14);
+  }
+}
+.kutu:active .tutamak svg {
+  transform: scale(0.9);
+}
+.etiket {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  font: 700 1.125rem/1 var(--yazi-baslik);
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.8);
+}
+.once {
+  left: var(--kenar);
+  opacity: var(--once, 1);
+}
+.sonra {
+  right: var(--kenar);
+  opacity: var(--sonra, 1);
+}
+.ayar input {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.kutu:has(input:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.konsept {
+  position: absolute;
+  z-index: 2;
+  right: var(--kenar);
+  bottom: 18px;
+}
+/* Betik yoksa ışık sürüklenemez: iki yarı yan yana durur. */
+@media (scripting: none) {
+  .tutamak {
+    display: none;
+  }
+}
+@media (min-width: 800px) {
+  .baslik {
+    padding-bottom: 32px;
+  }
+  .kutu {
+    /* 10rem: başlık ve payları. Basık ekranda (telefon yan dönünce) başlık yukarıda kalır, resim ekranı doldurur. */
+    height: min(58vw, max(100svh - var(--ust) - 10rem, min(420px, 100svh - var(--ust) - 40px)));
+    margin: 0 var(--kenar);
+  }
+  /* Yalnız yazıların köşesi koyulaşır: ortadaki lambalar grileşmez. */
+  .kutu::before {
+    background:
+      radial-gradient(300px 120px at 0 0, rgb(0 0 0 / 0.72) 0, rgb(0 0 0 / 0.5) 45%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(300px 120px at 100% 0, rgb(0 0 0 / 0.72) 0, rgb(0 0 0 / 0.5) 45%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(360px 110px at 100% 100%, rgb(0 0 0 / 0.72) 0, rgb(0 0 0 / 0.5) 45%, rgb(0 0 0 / 0) 100%);
+  }
+  .etiket {
+    top: 22px;
+    font-size: 1.375rem;
+  }
+  .once {
+    left: 24px;
+  }
+  .sonra,
+  .konsept {
+    right: 24px;
+  }
+}

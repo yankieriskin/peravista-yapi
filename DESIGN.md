@@ -1,108 +1,65 @@
-# PeraVista Yapı: tasarım kararları
+# PeraVista Yapı, tasarım (4. sürüm)
 
-## Brief
+**Kime:** dairesini yeniletmek isteyen ev sahibi, çoğu telefonda. **İş:** odaları görsün, "Görüşme iste"ye bassın.
+**Ölçü:** chrondesign.co. Siyah zemin, kenardan kenara görüntü, az yazı, beyaz köşeli düğme. Toplam 4–5 telefon ekranı; hiçbir bölüm yapışıp kaydırma beklemez.
 
-Arsa sahibi, daire sahibi ya da apartmanı adına araştırma yapan kişi. Sitenin işi: yolunu bulsun, beş soruyu alsın, hazırsa ön görüşme istesin. Dil Türkçe. İkinci sürümün ek isteği: **çok açık tonlu olmasın.**
+## Fikir
+Logodaki şerit odanın lambasıdır: açılışta çizilir, tavana çıkar, evi aydınlatır. Öteki her şey aynı kurala uyar: ışık yanar, söner, yayılır.
 
-Değişmeyen kurallar: uydurma firma bilgisi yok, görseller “Konsept görselleştirme” notuyla durur, form gerçek teslim olmadan başarı göstermez, üçüncü taraf hiçbir şey yüklenmez.
+## Görünüş
+- Zemin `#000`, yükselen yüzey `#0d0d0e`, çizgi `#2b2b2e`, ikincil yazı `#a6a6ab`, yazı ve düğme `#fff`, hata `#ffa08c`. Renk yalnız odalardan gelir.
+- Köşe yuvarlağı yok. Gölge, cam, renk geçişli yazı, başlık üstü küçük etiket yok.
+- Başlık Funnel Display 700, büyük harf (CSS ile, `lang="tr"`), aralık −0,035em. Telefonda ana başlık ekran eninin %15,6'sı. Gövde DM Sans.
+- Düğme: beyaz zemin, siyah yazı. Basınca 0,97. Üst çubuktaki düğme yalnız çerçevedir, asıl düğmeyle yarışmaz.
+- Üzerine gelme ve basma tek kurala bağlıdır: yanan ışığını yayar, sönük duran yanar. Beyaz düğmenin ışığı çevresine taşar; çerçeveli düğme, kapat düğmesi ve bağlantı logonun kesik açısıyla ışıkla dolar, oda adının içinden ışık geçer, form seçeneğinin altından ışık yürür, logo yeniden çizilip parlar (işaret tavandayken çubuktaki yazı parlar). Üstüne gelinen oda adı bakılan ad kadar yanmaz: iki oda birden seçili görünmez. Yalnız renk değiştiren asıl hedef yoktur.
+- Resim üstündeki yazının arkası koyulaşır: telefonda bütün üst kenar, geniş ekranda yalnız iki köşe. Lamba hiçbir ekranda grileşmez. En kötü yerde küçük yazı 4,5:1, büyük yazı ve logo 3:1 karşıtlığın altına inmez.
+- Üst çubuk sayfanın en başında saydamdır, sayfa kayar kaymaz siyah zemini gelir. Logo işareti tek yerdedir: ya tavandaki lambadır ya çubuktadır; lamba ekrandan çıkınca çubukta çizilir, son ekranda lamba yanarken çubuktaki yine söner. Sayfanın sonunda çubuğun zemini kalkar: lambanın ışığı üstte düz bir çizgiyle kesilmez. Ekranda sayfanın kendi "Görüşme iste" düğmesi varken çubuktaki söner: iki özdeş düğme yan yana görünmez.
+- Dört sözün her biri satırı kenardan kenara doldurur (`Adimlar.tsx`, ölçüler harflerin gerçek eninden). Sırası gelmemiş söz karanlıkta 3:1 karşıtlıkla okunur. Ş ya da Ç geçen sözün açıklaması biraz daha aşağıdadır: çengel yazıya yaklaşmaz.
+- Oda adları sığmıyorsa bakılan ad sol kenara gelir; son ad ekrana girince şerit durur, oradan sonra yalnız ışık yürür.
+- Son ekran tek karedir: lamba, söz, düğme, arsa satırı ve alt bilgi birlikte sığar, üstteki bölüm görünmez. Lambanın boyu ekranın boyuna bağlıdır; basık pencerede küçülür, kesilmez. Alt bilgide logo yoktur, çünkü çubuk her ekranda durur.
+- Ölçü, telefonun kendisi değil tarayıcı çubukları açıkken kalan boydur (`svh`; iPhone'da 390×664). O boyda da odaların adları, oda ve malzemeleri birlikte, "Aynı mutfak." başlığı da resmiyle birlikte tek ekrana sığar. Geniş ekranda da öyledir (`Odalar.module.css`, `OnceSonra.module.css`).
+- İki satırlık büyük harfte Ş'nin çengeli alttaki İ'nin noktasına değmesin diye satır aralığı en az 1,2'dir.
+- Geniş ekranda yandaki oda karanlık durur; düğmesi ve malzemeleri görünmez, dokununca o odaya geçilir. Tek parlak yer bakılan odadır.
+- Malzeme kutularının çevresinde ince bir çizgi vardır: siyah meşe siyah zeminde kaybolmaz.
+- Dokunma alanı en az 44 px. Kenar boşluğu (`--kenar`) yan çevrilmiş telefonda çentiği sayar.
+- Yüksek karşıtlık kipinde zemin ve gölge kalkar: düğmeler çerçevesiyle, seçimler çizgisiyle, bağlantılar altı çizili tanınır.
 
-## Üç fikir
+## Sayfa
+1. Açılış: oda + "Daire içi tasarım" + Görüşme iste + ışık anahtarı
+2. Odalar: Salon, Mutfak, Banyo, Yatak odası; her birinde üç malzeme
+3. Aynı mutfak: önce / sonra
+4. Dört söz: Konuşuruz, Ölçeriz, Tasarlarız, Uygularız
+5. Kapanış: lamba + Görüşme iste + arsa ya da bina için tek satır
 
-| | Fikir | Dayanak | İmza anı | Özgünlük / Uyum / Yapılabilirlik / Taşınabilirlik |
-|---|---|---|---|---|
-| A. İçerik | **Her soru bir kat aydınlatır.** Akşam çöker, beş soru beş katın ışığını yakar. | Örnek binada tam beş kat var, sitede her hizmet için tam beş soru var. | Kat kat yanan bina | 5 / 5 / 4 / 1 |
-| B. Ad | Karşı kaldırımdan bakış: site, sokağın öbür yanından izlenen tek bir manzaradır. | “Vista” manzara demek. | Kadrajın sokak boyunca kayması | 3 / 4 / 3 / 3 |
-| C. Süreç | Arsa payı defteri: her bölüm bir satır, satırlar eşitlenince sayfa kapanır. | Kat karşılığı bir paylaşımdır. | Satırların denkleşmesi | 3 / 3 / 4 / 4 |
+`/iletisim`: telefonda üstte bir oda, altında form. Geniş ekranda oda ekranın sol 11/21'inde sabit durur, form sağdadır; masaüstünde kaydırma gerekmez. "Neresi için?" cevabı değişince o odanın ışığı yanar; "Arsa, bina"da oda karanlık, pencerede şehir kalır.
+Odada beğenilen malzeme formda seçili odanın altında küçük örneğiyle görünür; başka oda seçilince gider.
+"Bütün daire" açılıştaki odanın aynısıdır, aynı kareyi aynı ölçüde kullanır.
+Talep gerçekten alınınca pencerenin arkası aydınlanır, başlığı çekilir; geriye yalnız "Görüşme talebiniz alındı." kalır.
+Bulunamayan sayfa: ışığı kapalı salon. Anahtar ışığı açar. Ana sayfaya dönerken de önce ışık yanar, ana sayfa aynı odayla aydınlık açılır.
 
-**Seçilen: A.** B’den tek bir şey alındı: bina her yerde sokaktan, göz hizasından görünür.
+Telefonda açılış odası biraz yukarı ve sola alınır: lamba başlığın hizasına oturur. Dik tablette ve geniş ekranda yazı sol altta kalır, odanın gerisi aydınlıktır. Yan çevrilmiş telefonda başlık küçülür.
 
-## Fikir kartı
+## Hareket
+- Sıra her yerde aynıdır: önce lamba, sonra oda, sonra yazı.
+- Açılış ilk ziyarette 2,6 saniyedir; söz ve düğme ilk andan gri okunur, lamba yanınca parlar. O sürede ışık anahtarı da kapalı durur. Sayfa yenilenince işaret çizilmez, oda lambasından yanar, yazı ardından gelir (1 sn). Sitenin başka sayfasından tam yüklemeyle gelince oda zaten aydınlıktır, yalnız yazı yanar. Tarayıcıya kayıt yazılmaz. (`app/layout.tsx`, `data-giris`)
+- Işık lambasından yayılır; durgun resimlerde de (`globals.css`, `data-yayil`): görüşme sayfasında konu değişince eski oda loş hâlde altta kalır, yenisi onun üstüne kendi lambasından yanar; arada kara ekran görünmez (`OdaIsigi.tsx`). Yeni malzeme duvarın dibinden başlar, ışık duvarı tırmanırken değişir (1,2 sn).
+- Giriş eğrisi `cubic-bezier(.23,1,.32,1)`, yer değiştirme `cubic-bezier(.77,0,.175,1)`. Görüşme penceresi eğriyle değil yayla gelir (0,44 sn, sekmesiz). Parmakla itilip bırakılınca hızının götüreceği yere bakar: üçte birinden aşağıya varıyorsa kapanır.
+- Arayüz tepkisi 300 ms altında; parmakla sürüklenen şeyler yayla durur ve hızını korur.
+- Yazılar kayarak değil, üstlerinden ışık geçerek gelir (`.yanar`). Harf noktaları ve çengeller maskede kesilmesin diye başlık kutusu 0,2em taşar.
+- Sayfa değişince oda ekranda kalır: görüşme sayfasındaki oda büyüyüp açılış odası olur (`KalanOda.tsx`, 0,68 sn), yazı ve form kararır, yenisi ışıkla gelir. Telefonda oda aşağı büyürken alt kenarı yumuşaktır; üstteki ad da kararır, lamba yerine oturunca yanar, önünden geçmez. Geçiş adları `globals.css` içindedir, çünkü CSS Modules bu adları değiştirir.
+- Önce / sonra perdesi gözün hizasından geçen düz bir ışık düzlemidir: her yüzeyi ekranda aynı dik çizgide keser, ışığı yakınındaki yüzeylere düşer. Perde eski mutfakla girer, bir kez kendiliğinden açılıp yüzde 46'da durur. Kolun yanında "Işığı çekin" yazar, ilk dokunuşta gider. Dokunan parmak tanıtımı keser; parmak durup kalkarsa perde olduğu yerde kalır.
+- Durgunken yaşayanlar: penceredeki şehir ışıkları ve su, salondaki şömine, gözün çok yavaş salınımı. Süs için hareket eklenmez.
+- Klavye: her durak ekranda ve çerçevelidir; ekran dışındaki oda adına odak gelince şerit adı içeri alır, oda ancak Enter ile değişir.
+- Tek saat: `lib/saat.ts`. Ekranda olmayan sahne çizilmez; kimse dokunmuyorsa iki karede bir çizilir. Kare hızı düşerse yalnız keskinlik azalır.
+- Hareketi azalt: perde ortada durur, yer değiştirme yok, görüntüler hazır resimdir; ışık anahtarı ve malzeme değişimi çalışır.
 
-```
-Fikir:      Akşam olur; sorduğunuz her soru binada bir katın ışığını yakar.
-Dünya:      Mavi saatte, sokağın karşısından bakılan bir apartman.
-İmza:       Aynı 3B modelden katman katman hesaplanmış ışık; katlar gerçekten tek tek yanar.
-Duygu:      İçinde birinin olduğu bir eve bakmanın sakinliği.
-Eylem:      Yanmak. Önce ışık gelir, hareket 0,15–0,3 sn sonra izler.
-Kare:       Mavi göğün önünde, balkon kavisleri yanan köşe ve “Arsadan daireye.”
-```
-
-## Sistem
-
-**Renk.** Render’ın kendi akşamından alındı.
-
-| Rol | Değer | Nerede |
-|---|---|---|
-| zemin | `#13211F` | sayfa |
-| zemin-2 | `#1B302C` | ikinci kat, form alanı |
-| defne | `#24453D` | süreç bölümü |
-| yazı | `#EDE6D8` | başlık ve gövde |
-| sönük | `#AEBAB2` | yardımcı metin |
-| bronz | `#C7A27B` | ince çizgi, sıra numarası |
-| ışık | `#F2C98F` | yanan pencere: ana düğme, seçili öğe, başlıkta yanan söz |
-
-Saf siyah ve saf beyaz yok. Sıcak renk yalnızca “yanan” şeylerde kullanılır; bir öğe sıcaksa ya basılabilir, ya seçilidir ya da başlığın yanan sözüdür.
-
-**Yazı.** Başlıkta Funnel Display (400), gövdede DM Sans (400 ve 500). Kullanıcı daha modern bir yazı istedi; Cormorant Garamond kaldırıldı. Funnel Display’in harf dönüşleri balkon kavisine benzer, Türkçe harfleri tamdır. Vurgu eğik yazıyla değil ışıkla yapılır: her ana başlıkta tek söz yanar.
-
-**Izgara.** Masaüstünde 12 kolon, telefonda 4. Metin hep 1. ve 7. kolondan başlar.
-
-**Biçim.** Tek yuvarlak: balkon köşesi. Bölümler üst üste binen döşemeler gibidir, sağ üst köşeleri balkonun kavisiyle döner. Başka hiçbir öğe yuvarlatılmaz (tutamaç hariç).
-
-**Hareket.** Tek eğri `cubic-bezier(.22,1,.36,1)`. Yanma eğrisi lambadan gelir: hızlı açılır, bir an düşer, yerine oturur. Tek saat (`lib/isik/saat.ts`); ekranda olmayan sahne durur.
-
-**Bölüm düzenleri.** Her biri farklı.
-
-```
-1 Açılış         tam ekran sahne; yazı sol gökte, bina sağda
-2 Beş soru       yapışkan bina | akan büyük sorular
-3 Süreç          geniş çizim, altında dört sütun ve tek ilerleme çizgisi
-4 Yakından       kenara dayanan büyük kare | seçilebilir üç soru
-5 Sık sorulan    dar başlık | çizgili liste
-6 Son çağrı      yukarı bakan kare; yazı gökyüzünde
-```
-
-**Dokunuşlar.** Ana düğme yanan bir penceredir, üstüne gelince parlar. Yol satırlarında ışık soldan dolar, ok 4 px ilerler. Menü bağlantısının altında balkon kavisi çizilir. Görünüm düğmelerinde aynı kavis, imzada kavisin ışıkla yeniden çizilmesi, ışık düğmesinde pencerenin parlaması aynı dili sürdürür.
-
-**Bekleyiş.** Film bitince bina donmaz: ışık bir katta yavaşça kısılır, geri gelir, sıra başka kata geçer. Bir kat 4,6 saniye sürer. Görünür alanda değilken ve hareket azaltılmışken durur.
-
-**Durağan hal.** Binanın ışıkları kısılıp açılmaya devam eder; ekran dışındayken ve “Hareketi azalt” açıkken durur.
-
-## Sıradanlık sınaması
-
-- “Koyu zemin, tek vurgu rengi” hazır kalıp. Fark: vurgu bir süs değil, binanın gerçek ışığı; yalnız yanan şeylerde var.
-- “Sabit görsel, yanında kayan metin” sık görülür. Fark: görsel her soruda ölçülebilir biçimde değişir ve kat numarası soruya bağlıdır.
-- Yumuşak kaydırma katmanı ve animasyon kitaplığı bilerek kullanılmadı. Brief’in kuralı ve telefon hızı bunu gerektiriyor.
-
-# Üçüncü sürüm: arsa, bina, daire
-
-Ek istek: site hem kat karşılığı inşaatı hem **daire içi tadilatı** anlatsın, **hareket çeşidi artsın**.
-
-**Fikir büyür, değişmez.** Yanan ışığın arkasında bir oda var. Site üç ölçekte ilerler: arsa (çizim), bina (ışık), daire (iş). Kamera sokaktan pencereye, pencereden odaya girer.
-
-**Hareket kuralı.** Hareket süs değildir, anlattığı işin kendi hareketidir. Bir hareket sitede iki ayrı işi anlatmaz.
-
-| Yer | Hareket | Neden bu |
-|---|---|---|
-| Açılış | Kat kat yanma | Bina yaşamaya başlar |
-| Yol satırları | Üstüne gelince sahne o yolu gösterir: çizim, bina ya da tek bir daire | Seçenek, sonucunu önceden gösterir |
-| Pencere | Cephenin içinden geçme | Dışarıdan içeriye |
-| Oda | Dökülme, çizilme, sürülme, döşenme, oturma, yanma | Altı iş, altı usta |
-| Beş soru | Katların birikerek yanması | Her soru bir kat |
-| Süreç | Çizimin yerden yükselmesi | Yapı bu sırayla çıkar |
-| Yakından | Balkon yay çizerek, kırıcı dilim dilim, kapı ortadan açılarak gelir | Her kare gösterdiği şeyin biçimiyle açılır |
-| Oda planı | Duvar çizgilerinin çizilmesi, seçilen odanın aydınlanması | Plan böyle okunur |
-| Malzeme | Duvar rulo, zemin tahta, dolap parça olarak değişir | Malzeme böyle değişir |
-| Kat farkı (kat karşılığı) | Bina katlarına ayrılır; seçilen kat çekmece gibi önce geri çekilir, sonra öne çıkar | Payınıza düşen daireyi binadan ayırıp bakarsınız |
-| Tadilat açılışı | Floresan titreyerek yanar | Eski dairenin lambası böyle açılır |
-| Yan gösterge | Asansör kabini | Sayfada hangi katta olduğunuz |
-
-**Kaydırma.** Oda sahnesi yapışkan bir bölümdür; tarayıcının kendi kaydırması kullanılır, hız ve yön ziyaretçidedir.
-
-**Bölüm sırası.** Açılış, içeri girme, beş soru, süreç, yakından, sık sorulanlar, son çağrı. Tadilat sayfası: film, oda planı, malzeme, beş soru. Kat karşılığı sayfası: bina, kat farkı, beş soru.
-
-**Başlık.** “Burada ne yükselebilir?” yalnız arsayı anlatıyordu. Yeni başlık “Arsadan daireye.” iki işi birlikte söyler ve sayfanın yolunu anlatır. Eskisi `baslikSecenekleri` içinde durur.
-
-**Hizmetler.** Öne çıkan iki iş kat karşılığı inşaat ve daire içi tadilattır. Kentsel dönüşüm üçüncü yol olarak kaldı.
-
-**Hareket azaltılmışken** oda sahnesi iki durağan kareye (önce, sonra) ve altı işin listesine döner.
+## Görüntüler
+`gorsel-atolyesi/oda` klasöründe kodla kurulan odalar ekran kartında izlenerek üretilir. Hiçbiri tamamlanmış proje değildir; her görüntüde "Konsept görselleştirme" yazar.
+- Her oda iki kat üretilir: öndeki eşya kendi örtme payıyla, arkasındaki oda eşyasız. Göz kayınca eşyanın arkasında gerçek duvar görünür, kenarlar yırtılmaz.
+- Arka kat lambanın halesi olmadan, yarım boy saklanır. Hale ayrı bir kattır ve beyaza kalan payın oranı olarak eklenir (`parilti` `paketle.mjs` içinde, `katla` `lib/gl/ortak.ts` içinde; ikisi birlikte değişir). Göz kayınca hale lambayla gider, perde bir lambayı kesince yerinde iz kalmaz.
+- Şöminenin alevi `gorsel-atolyesi/oda/alev.mjs` ve `lib/gl/alev.ts` içinde aynıdır; biri değişirse öteki de değişir.
+- Odaların karartması `lib/gl/oda.ts` ve `Odalar.module.css` içinde aynı değerlerdir.
+- Taş yüzeyler honludur (mat parlar, ayna gibi yansıtmaz); adanın altında ince bir ışık şeridi zemini ayırır.
+- Işık katmanlarının tavanı aşan pikseli üç kanalda birlikte kısılır (`paket.swift`, `katmanYaz`): abajur kendi renginde kalır, sarıya ya da yeşile dönmez.
+- Film tonu (`baski`) iki yerde aynıdır: `lib/gl/ortak.ts` ve `paketle.mjs`. Hazır resim ile canlı sahne arasında geçiş görünmez.
+- Derinlik haritasında kırmızı kanal eşyanın kendisi (göz kayınca), yeşil kanal ince parçaları saymayan hacimdir (ışığın ve malzemenin yürüyüşü).

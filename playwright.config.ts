@@ -24,7 +24,11 @@ export default defineConfig({
     baseURL: adres.onizleme,
     locale: "tr-TR",
     viewport: { width: 1440, height: 900 },
-    launchOptions: process.env.CHROME_YOLU ? { executablePath: process.env.CHROME_YOLU } : {},
+    launchOptions: {
+      ...(process.env.CHROME_YOLU ? { executablePath: process.env.CHROME_YOLU } : {}),
+      // Odalar ekran kartında çizilir; Mac’te testler de gerçek kartı kullanır.
+      args: process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : [],
+    },
   },
   webServer: [
     { command: `node testler/sahte-crm.mjs ${crm} ${sir}`, url: `http://127.0.0.1:${crm}/saglik`, reuseExistingServer: false },

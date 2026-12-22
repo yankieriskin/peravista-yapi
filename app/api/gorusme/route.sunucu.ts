@@ -3,7 +3,7 @@ import { teslimDurumu } from "@/lib/ortam";
 import { gorusmeyiTeslimEt } from "@/lib/gorusme/gonder";
 import { gorusmeSemasi } from "@/lib/gorusme/sema";
 import { sinirdaMi } from "@/lib/gorusme/sinir";
-import { mesajlar, type FormDegerleri, type GorusmeYaniti } from "@/lib/gorusme/tipler";
+import { mesajlar, type FormDegerleri, type FormDurumu, type GorusmeYaniti } from "@/lib/gorusme/tipler";
 
 export const dynamic = "force-dynamic";
 
@@ -30,8 +30,15 @@ function sayfa(yanit: GorusmeYaniti, kod: number): Response {
         : yanit.kod === "sinir"
           ? mesajlar.sinir
           : mesajlar.dogrulanamadi;
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ön görüşme | PeraVista Yapı</title><style>body{margin:0;background:#f6f3ec;color:#1f2e2b;font:18px/1.55 system-ui,sans-serif;padding:12vh 6vw}h1{font:500 40px/1.1 Georgia,serif;max-width:20ch}a{color:#23483f}</style></head><body><h1>${metin}</h1><p><a href="${yanit.durum === "alindi" ? "/" : "/iletisim"}">${yanit.durum === "alindi" ? "Ana sayfaya dön" : "Forma dön"}</a></p></body></html>`;
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ön görüşme | PeraVista Yapı</title><style>body{margin:0;background:#000;color:#fff;font:18px/1.55 system-ui,sans-serif;padding:12vh 20px}h1{font-size:34px;line-height:1.1;max-width:20ch}a{color:#fff}</style></head><body><h1>${metin}</h1><p><a href="${yanit.durum === "alindi" ? "/" : "/iletisim"}">${yanit.durum === "alindi" ? "Ana sayfaya dön" : "Forma dön"}</a></p></body></html>`;
   return new Response(html, { status: kod, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+/** Form açık mı? Pencere açılmadan önce sorulur; ayarların kendisi dışarı çıkmaz. */
+export function GET(): Response {
+  const t = teslimDurumu();
+  const d: FormDurumu = { hazir: t.hazir, aydinlatma: t.hazir ? t.ayar.aydinlatma.paragraflar : [] };
+  return Response.json(d, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(istek: Request): Promise<Response> {
@@ -64,7 +71,7 @@ export async function POST(istek: Request): Promise<Response> {
     const alanlar: Partial<Record<keyof FormDegerleri, string>> = {};
     for (const h of sonuc.error.issues) {
       const alan = h.path[0];
-      if (alan === "konu" || alan === "telefon" || alan === "ad" || alan === "yer") alanlar[alan] ??= h.message;
+      if (alan === "konu" || alan === "telefon" || alan === "ad") alanlar[alan] ??= h.message;
     }
     if (Object.keys(alanlar).length === 0) return don({ durum: "hata", kod: "istek" }, 400);
     return don({ durum: "hata", kod: "alan", alanlar }, 422);

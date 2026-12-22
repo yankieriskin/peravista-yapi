@@ -1,0 +1,114 @@
+.oda,
+.kat {
+  position: absolute;
+  inset: 0;
+}
+.oda {
+  overflow: clip;
+  background: #000;
+}
+.kat > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* Salon, ana sayfadaki tam karedir ve aynı ölçüdedir; burada yalnız penceresi ve kanepesi görünür. */
+.salon {
+  --kay: 34svh;
+  top: calc(var(--oda-boy) * -0.055 - var(--kay));
+  height: calc(var(--oda-boy) * 1.055);
+}
+@media (min-aspect-ratio: 3/5) {
+  .salon {
+    --kay: 50svh;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .salon {
+    --kay: 34svh;
+    top: calc(-1 * var(--kay));
+    height: var(--oda-boy);
+  }
+}
+/* Yazıların arkası: üstte çubuk, altta sayfa başlığı */
+.oda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.72) 0, rgb(0 0 0 / 0.46) 48px, rgb(0 0 0 / 0) 120px),
+    linear-gradient(to top, #000 0, rgb(0 0 0 / 0.72) 22%, rgb(0 0 0 / 0.34) 42%, rgb(0 0 0 / 0) 62%);
+}
+.kat {
+  transition: filter 180ms ease-out;
+}
+.kat[data-sonen] {
+  filter: brightness(0.32);
+}
+.kat[data-bekler] {
+  opacity: 0;
+}
+/* Önce eski oda loşlaşır. Işığın çıktığı yer: şömine, sarkan lambalar, ayna, iki başucu lambası, tavandaki logo; arsada pencere. */
+.kat[data-yayil] {
+  animation-delay: 70ms;
+}
+.kat[data-konu="salon"] {
+  --iy: 58%;
+}
+.kat[data-konu="mutfak"] {
+  --iy: 34%;
+}
+.kat[data-konu="banyo"] {
+  --ix: 36%;
+  --iy: 37%;
+}
+.kat[data-konu="yatak"] {
+  --ix: 22%;
+  --jx: 78%;
+  --iy: 49%;
+}
+.kat[data-konu="daire"] {
+  --iy: -30%;
+}
+.kat[data-konu="arsa"] {
+  --ix: 62%;
+  --iy: 46%;
+}
+.konsept {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: var(--kenar);
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 2 * var(--kenar) - var(--logo-en) - 8px); /* yazı büyütülünce logoya binmez, iki satır olur */
+  height: var(--ust);
+  text-align: right;
+}
+/* İkiye bölünmüş ekran (lib/gorsel.ts, YARIM): tam karenin sol yarısı, lamba bütün. */
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) and (min-height: 521px) {
+  .kat > picture > img {
+    object-position: 50% 40%;
+  }
+  .salon {
+    top: 0;
+    left: calc(-16% * 21 / 11);
+    width: calc(100% * 21 / 11);
+  }
+  .kat[data-konu="daire"] {
+    --ix: 65%;
+    --iy: 21%;
+  }
+  /* Üstte yalnız logonun ve notun köşesi, altta yalnız başlığın arkası koyulaşır: lambalar grileşmez. */
+  .oda::after {
+    background:
+      radial-gradient(440px 112px at 0 0, rgb(0 0 0 / 0.86) 0, rgb(0 0 0 / 0.72) 52%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(320px 104px at 100% 0, rgb(0 0 0 / 0.84) 0, rgb(0 0 0 / 0.64) 46%, rgb(0 0 0 / 0) 100%),
+      linear-gradient(to top, #000 0, rgb(0 0 0 / 0.34) 15%, rgb(0 0 0 / 0) 34%),
+      radial-gradient(116% 62% at 0 100%, rgb(0 0 0 / 0.86) 0, rgb(0 0 0 / 0.7) 48%, rgb(0 0 0 / 0) 100%);
+  }
+  .konsept {
+    right: 24px;
+  }
+}

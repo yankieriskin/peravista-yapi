@@ -1,58 +1,31 @@
-@property --ayrim {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 32;
-}
-
+/* Siyah zemin, beyaz ışık. Renk yalnız odalardan gelir. */
 :root {
-  --zemin: #13211f;
-  --zemin-2: #1b302c;
-  --defne: #24453d;
-  --yazi: #ede6d8;
-  --sonuk: #aebab2;
-  --bronz: #c7a27b;
-  --isik: #f2c98f; /* yalnız yanan şeyler: ana düğme, seçili öğe */
-  --isik-parlak: #ffdfae;
-  --cizgi: #3a5049;
-  --hata: #ffb59e;
+  --siyah: #000;
+  --kurum: #0d0d0e;
+  --cizgi: #2b2b2e;
+  --duman: #a6a6ab;
+  --beyaz: #fff;
+  --hata: #ffa08c;
 
   --yazi-baslik: var(--yazi-baslik-ext), var(--yazi-baslik-latin), Arial, sans-serif;
   --yazi-govde: var(--yazi-govde-ext), var(--yazi-govde-latin), Arial, sans-serif;
 
-  --kenar: clamp(20px, 5.6vw, 116px);
-  --aralik: clamp(16px, 1.7vw, 28px);
-  --bolum: clamp(80px, 10.5vw, 168px);
-  --kavis: clamp(56px, 9vw, 150px);
-
-  --egri: cubic-bezier(0.22, 1, 0.36, 1);
-  --sure-kisa: 180ms;
-  --sure-yol: 260ms;
-  --sure-detay: 350ms;
-  --sure-gecis: 480ms;
-  --sure-cizgi: 900ms;
-  --sure-yanma: 900ms;
-
+  /* Yan çevrilmiş çentikli telefonda yazı çentiğin altına girmesin. */
+  --kenar: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --bolum: clamp(88px, 13vw, 184px);
   --ust: 64px;
-  --ust-tam: 76px;
+  --oda-boy: max(100svh, 560px); /* açılış odasının boyu: ana sayfa, 404 ve görüşme sayfası aynı kareyi aynı ölçüde kullanır */
+  --logo-en: 189px; /* Ust.module.css: işaret + ara + ad */
+
+  --cik: cubic-bezier(0.23, 1, 0.32, 1);
+  --gez: cubic-bezier(0.77, 0, 0.175, 1);
   color-scheme: dark;
 }
 
-:root[data-hareket="az"] {
-  --sure-kisa: 0ms;
-  --sure-yol: 0ms;
-  --sure-detay: 0ms;
-  --sure-gecis: 0ms;
-  --sure-cizgi: 0ms;
-  --sure-yanma: 0ms;
-}
-@media (prefers-reduced-motion: reduce) {
+/* Yan çevrilmiş telefon */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
   :root {
-    --sure-kisa: 0ms;
-    --sure-yol: 0ms;
-    --sure-detay: 0ms;
-    --sure-gecis: 0ms;
-    --sure-cizgi: 0ms;
-    --sure-yanma: 0ms;
+    --oda-boy: max(100svh, 320px);
   }
 }
 
@@ -61,41 +34,39 @@
 *::after {
   box-sizing: border-box;
 }
-
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--ust) + 20px);
-  background: var(--zemin);
+  background: var(--siyah);
+  scroll-padding-block: calc(var(--ust) + 16px) 20px;
+  scrollbar-color: #4a4a4e transparent;
+  scrollbar-gutter: stable;
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Yalnız bir bağlantıya basınca yumuşak; sayfada arama ve geri tuşu anında götürür. */
-  html:not([data-hareket="az"]):focus-within {
-    scroll-behavior: smooth;
-  }
+html:has(dialog[open]) {
+  overflow: hidden;
 }
-
 body {
   margin: 0;
-  background: var(--zemin);
-  color: var(--yazi);
-  font: 400 clamp(1rem, 0.94rem + 0.28vw, 1.1875rem) / 1.55 var(--yazi-govde);
+  background: var(--siyah);
+  color: var(--beyaz);
+  font: 400 clamp(1rem, 0.96rem + 0.22vw, 1.1875rem) / 1.5 var(--yazi-govde);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  caret-color: var(--beyaz);
 }
-
 h1,
 h2,
 h3,
 p,
 ol,
 ul,
-dl,
-dd,
-figure {
+figure,
+fieldset {
   margin: 0;
   padding: 0;
+  border: 0;
+  min-width: 0;
 }
 ol,
 ul {
@@ -103,25 +74,27 @@ ul {
 }
 h1,
 h2,
-h3 {
+h3,
+.buyuk {
   font-family: var(--yazi-baslik);
-  font-weight: 400;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
+/* `min(…, vw)`: ziyaretçi yazıyı büyütse de sözcükler ekrana sığar. */
 h1 {
-  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.75rem);
-  line-height: 1.08; /* ç ve ş’nin kuyruğu alttaki b, l, k ile çarpışmasın */
-  letter-spacing: -0.035em;
+  font-size: clamp(min(3rem, 15vw), 15.6vw, 4.75rem);
 }
-/* Vurgu eğik yazıyla değil ışıkla: başlıkta tek söz pencere gibi yanar. */
-h1 em {
-  color: var(--isik);
-  font-style: normal;
+h2,
+.buyuk {
+  font-size: min(clamp(2.5rem, 1.5rem + 4.3vw, 6rem), 13vw);
 }
-h2 {
-  font-size: clamp(1.875rem, 1.25rem + 2.2vw, 3.375rem);
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+@media (min-width: 560px) {
+  h1 {
+    font-size: min(clamp(4.25rem, 1.9rem + 5vw, 7.5rem), 15.6vw);
+  }
 }
 p {
   text-wrap: pretty;
@@ -130,35 +103,34 @@ a {
   color: inherit;
 }
 img,
-svg {
+svg,
+canvas {
   display: block;
-  max-width: 100%;
 }
 button,
-input,
-textarea {
+input {
   font: inherit;
   color: inherit;
 }
 button {
-  background: none;
-  border: 0;
   padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
   text-align: inherit;
+  touch-action: manipulation;
 }
 ::selection {
-  background: var(--isik);
-  color: var(--zemin);
+  background: var(--beyaz);
+  color: var(--siyah);
 }
 :focus-visible {
-  outline: 2px solid var(--isik);
+  outline: 2px solid var(--beyaz);
   outline-offset: 4px;
 }
 [hidden] {
-  display: none;
+  display: none !important;
 }
-
 .yalniz-okuyucu {
   position: absolute;
   width: 1px;
@@ -168,289 +140,345 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
 .icerige-gec {
   position: fixed;
   z-index: 60;
   top: 8px;
   left: 8px;
-  padding: 12px 18px;
-  background: var(--isik);
-  color: var(--zemin);
+  padding: 14px 18px;
+  background: var(--beyaz);
+  color: var(--siyah);
   transform: translateY(-200%);
 }
 .icerige-gec:focus {
   transform: none;
 }
 
-/* ---- ortak düğme ve bağlantılar */
-/* Ana düğme yanan bir penceredir: iki kanat, aralarında ince doğrama. Üstüne gelince lamba gibi parlar. */
+/* Düğme yanan bir ışıktır: beyaz ve köşeli. Yaklaşınca ışığı çevresine yayılır; sönük duran düğme logonun kesik açısıyla yanar. */
 .dugme {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
-  align-items: stretch;
-  min-height: 54px;
-  background: var(--isik);
-  color: var(--zemin);
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  box-shadow: 0 0 0 0 rgb(242 201 143 / 0);
-  transition:
-    background-color var(--sure-kisa) var(--egri),
-    box-shadow var(--sure-yol) var(--egri);
-}
-.dugme > :not(svg) {
-  display: flex;
   align-items: center;
-  padding: 12px 22px;
-}
-.dugme svg {
-  flex: none;
-  box-sizing: content-box;
-  align-self: stretch;
-  height: auto;
-  padding: 0 16px;
-  border-left: 1px solid rgb(19 33 31 / 0.38);
-}
-.dugme svg path {
-  transition: transform var(--sure-yol) var(--egri);
-}
-@media (hover: hover) {
-  .dugme:hover {
-    background: var(--isik-parlak);
-    box-shadow: 0 0 46px 2px rgb(242 201 143 / 0.42);
-    animation: lamba var(--sure-gecis) linear;
-  }
-  .dugme:hover svg path {
-    transform: translateX(3px);
-  }
-}
-.dugme:focus-visible {
-  box-shadow: 0 0 46px 2px rgb(242 201 143 / 0.42);
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  overflow: hidden;
+  background: var(--beyaz);
+  color: var(--siyah);
+  font: 700 min(1rem, 5vw) / 1 var(--yazi-baslik);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0 rgb(255 238 214 / 0);
+  transition:
+    transform 160ms var(--cik),
+    box-shadow 420ms var(--cik),
+    color 200ms ease;
 }
 .dugme:active {
-  background: var(--bronz);
+  transform: scale(0.97);
 }
-.dugme[disabled],
-.dugme[aria-disabled="true"] {
-  background: var(--sonuk);
-  box-shadow: none;
-  animation: none;
-  cursor: default;
+.dugme:not(.ince):active {
+  box-shadow: 0 0 40px 4px rgb(255 238 214 / 0.55);
 }
-@keyframes lamba {
-  0% {
-    background-color: var(--isik);
-  }
-  18% {
-    background-color: var(--isik-parlak);
-  }
-  34% {
-    background-color: var(--bronz);
-  }
-  100% {
-    background-color: var(--isik-parlak);
-  }
+/* Üst çubuktaki düğme sönük durur: ekrandaki asıl düğmeyle yarışmaz, dokununca o da yanar. */
+.dugme.ince {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--beyaz);
+  font-size: min(0.875rem, 4.4vw);
 }
-.metin-baglanti {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  gap: 12px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--bronz);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-  transition:
-    color var(--sure-kisa) var(--egri),
-    text-decoration-color var(--sure-kisa) var(--egri);
-}
-/* Üstüne gelince çizgi, menüdeki gibi balkonun kavisiyle döner. */
-.metin-baglanti::after {
+.dugme.ince::before {
   content: "";
   position: absolute;
-  right: -7px;
-  bottom: calc(50% - 1.02em);
-  left: 0;
-  height: 9px;
-  border: solid var(--isik);
-  border-width: 0 1.5px 1.5px 0;
-  border-bottom-right-radius: 9px;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--sure-yol) var(--egri);
-  pointer-events: none;
+  z-index: -1;
+  inset: 0 -40px;
+  background: var(--beyaz);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 380ms var(--cik);
 }
-.metin-baglanti:has(> svg)::after {
-  right: 35px;
-}
-.metin-baglanti svg {
-  flex: none;
-  transition: translate var(--sure-yol) var(--egri);
-}
-@media (hover: hover) {
-  .metin-baglanti:hover {
-    color: var(--isik);
-    text-decoration-color: transparent;
-  }
-  .metin-baglanti:hover::after {
-    clip-path: inset(0);
-  }
-  .metin-baglanti:hover svg {
-    translate: 5px 0;
-  }
-}
-
-/* Küçük pencere: soru numarasını taşır. Sırası gelince yanar. */
-.pencere-no {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 46px;
-  border: 1.3px solid var(--sonuk);
-  color: var(--sonuk);
-  font: 500 1rem/1 var(--yazi-govde);
-  font-variant-numeric: tabular-nums;
-}
-[data-yanik] > .pencere-no {
-  border-color: var(--isik);
-  background: var(--isik);
-  color: var(--zemin);
-  box-shadow: 0 0 26px rgb(242 201 143 / 0.4);
-  animation: pencere-yan var(--sure-yanma) linear;
-}
-@keyframes pencere-yan {
-  0% {
-    background: transparent;
-    box-shadow: none;
-  }
-  13% {
-    background: var(--isik-parlak);
-  }
-  27% {
-    background: rgb(242 201 143 / 0.5);
-  }
-}
-
-/* Bölümler üst üste binen döşemeler gibidir: sağ üst köşe balkonun kavisiyle döner, kenarında ince ışık. */
-.doseme {
-  position: relative;
-  z-index: 1;
-  margin-top: calc(var(--kavis) * -0.5);
-  border-top-right-radius: var(--kavis);
-  background: var(--doseme, var(--zemin));
-}
-.doseme::before {
+.dugme.ince::after {
   content: "";
   position: absolute;
   inset: 0;
-  border: solid var(--isik);
-  border-width: 1.5px 1.5px 0 0;
-  z-index: 3;
-  border-radius: inherit;
-  mask: linear-gradient(200deg, #000 0, #000 calc(var(--kavis) * 0.7), transparent calc(var(--kavis) * 1.9)) top right / 100% calc(var(--kavis) * 2.4) no-repeat, linear-gradient(270deg, #000, transparent 72%) top / 100% 3px no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42);
   pointer-events: none;
 }
-
-/* ---- sayfa ızgarası */
-.izgara {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--aralik);
-  padding-inline: var(--kenar);
+@media (hover: hover) and (pointer: fine) {
+  .dugme:not(.ince):hover {
+    box-shadow: 0 0 52px 6px rgb(255 238 214 / 0.5);
+  }
+  .dugme.ince:hover {
+    color: var(--siyah);
+  }
+  .dugme.ince:hover::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+  }
 }
-@media (min-width: 900px) {
-  .izgara {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+.dugme.ince:active {
+  background: var(--beyaz);
+  color: var(--siyah);
+}
+.dugme[disabled],
+.dugme[aria-disabled="true"] {
+  background: #6d6d72;
+  box-shadow: none !important; /* sönük düğme ışık yaymaz */
+  cursor: default;
+}
+
+/* Metin bağlantısı: çizgi yükselir, yazının arkası düğme gibi aynı açıyla yanar. */
+.baglanti {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(var(--altcizgi, var(--beyaz)) 0 0) 0 calc(50% + 0.78em) / 100% 1.5px no-repeat;
+  transition: color 180ms ease;
+}
+.baglanti::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(50% - 0.82em) -9px auto -5px;
+  height: 1.64em;
+  background: var(--beyaz);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 340ms var(--cik);
+}
+.baglanti:active {
+  opacity: 0.7;
+}
+@media (hover: hover) and (pointer: fine) {
+  .baglanti:hover {
+    color: var(--siyah);
+  }
+  .baglanti:hover::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   }
 }
 
-/* ---- sayfa geçişi: aynı görüntü yeni kadrajına oturur */
+/* Yazının üstünden ışık geçer: sitedeki tek yazı girişi. */
+.yanar {
+  mask-image: linear-gradient(100deg, #000 36%, rgb(0 0 0 / var(--sonuk, 0)) 62%);
+  mask-size: 290% 100%;
+  mask-position: 0 0;
+  transition: mask-position 950ms var(--cik) var(--gecik, 0ms);
+}
+/* Maske kutunun dışını keser: Ö ve İ noktaları, Ç ve Ş çengelleri içeride kalsın. */
+h1.yanar,
+h2.yanar,
+.buyuk.yanar {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+[data-bekle] .yanar,
+.yanar[data-bekle] {
+  mask-position: 100% 0;
+  transition-duration: 0ms;
+}
+
+/* Durgun resimde de ışık lambasından yayılır: görüşme sayfası, 404, yavaş açılış. --ix ve --iy lambanın yeridir, --jx varsa ikincisinin. */
+@property --dalga {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 150%;
+}
+[data-yayil],
+html[data-giris="yan"] [data-tam] {
+  mask-image:
+    radial-gradient(circle farthest-corner at var(--ix, 50%) var(--iy, 30%), #000 calc(var(--dalga) - 50%), transparent var(--dalga)),
+    radial-gradient(circle farthest-corner at var(--jx, var(--ix, 50%)) var(--iy, 30%), #000 calc(var(--dalga) - 50%), transparent var(--dalga));
+  animation: yayil 620ms cubic-bezier(0.4, 0.1, 0.5, 1) backwards;
+}
+html[data-giris="yan"] [data-tam] {
+  animation-duration: 460ms;
+}
+/* Yazı lambanın ardından yanar. app/layout.tsx ve Giris.tsx bir saniye sonra data-giris'i kaldırır. */
+html:is([data-giris="yan"], [data-giris="yazi"]) main .yanar {
+  transition: none;
+  animation: isikla 640ms var(--cik) calc(150ms + var(--gecik, 0ms)) backwards;
+}
+@keyframes yayil {
+  from {
+    --dalga: 6%;
+  }
+}
+
+/* Maske klavye çerçevesini de keser: odak içerideyken kalkar. */
+.yanar:has(:focus-visible) {
+  mask-image: none;
+}
+
+@media (max-width: 379px) {
+  :root {
+    --logo-en: 162px;
+  }
+}
+@media (max-width: 335px) {
+  :root {
+    --logo-en: 122px;
+  }
+}
+.konsept {
+  color: rgb(255 255 255 / 0.92);
+  font-size: min(0.8125rem, 4vw);
+  line-height: 1.2;
+  text-shadow: 0 0 6px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.9);
+}
+
+/* ---- ikiye bölünmüş görüşme sayfası (lib/gorsel.ts, YARIM): solda sabit oda, sağda form ve sayfa sonu */
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) and (min-height: 521px) {
+  body:has(> main[data-yarim]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  body:has(> main[data-yarim]) > :is(main, footer) {
+    margin-left: calc(100% * 11 / 21);
+  }
+  body:has(> main[data-yarim]) > main {
+    flex: 1;
+  }
+}
+
+/* ---- sayfa geçişi (components/KalanOda.tsx): sayfa kararır, salon ekranda kalıp büyür, yeni yazı ışıkla gelir.
+   Parçaların adları burada durur, çünkü CSS Modules kendi dosyalarındaki geçiş adlarını değiştirir. */
+[data-gecis="ust"] {
+  view-transition-name: ust;
+}
+[data-gecis="konsept"] {
+  view-transition-name: konsept;
+}
+/* Eski ve yeni yazı ayrı adlıdır: her biri kendi yerinde kalır. */
+[data-gecis="yazi-ana"] {
+  view-transition-name: yazi-ana;
+}
+[data-gecis="yazi"] {
+  view-transition-name: yazi;
+}
+[data-gecis="form"] {
+  view-transition-name: form;
+}
+body:has(> main[data-yarim]) > footer {
+  view-transition-name: sayfa-sonu;
+}
 ::view-transition {
   pointer-events: none;
 }
-::view-transition-group(.kadraj) {
-  animation-duration: var(--sure-gecis);
-  animation-timing-function: var(--egri);
+::view-transition-group(*) {
+  animation: none;
 }
-::view-transition-image-pair(.kadraj) {
-  isolation: isolate;
-  overflow: clip;
-}
-::view-transition-old(.kadraj),
-::view-transition-new(.kadraj) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation-duration: var(--sure-gecis);
-  animation-timing-function: var(--egri);
-}
-/* Başlık sayfadan sayfaya hiç kaybolmaz, sahnenin de üstünde kalır. */
-::view-transition-group(ust) {
+::view-transition-group(ust),
+::view-transition-group(konsept),
+::view-transition-group(yazi),
+::view-transition-group(yazi-ana) {
   z-index: 2;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--sure-kisa);
+::view-transition-old(*) {
+  animation: 140ms ease-out both karar;
 }
-
-/* ---- yazdırma: yalnız soru listesi */
-@media print {
-  @page {
-    margin: 15mm 18mm;
-  }
-  :root {
-    --zemin: #fff;
-    --yazi: #000;
-    --sonuk: #333;
-    --bronz: #000;
-    --isik: #000;
-    --cizgi: #999;
-    color-scheme: light;
-  }
-  html,
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11.5pt;
-  }
-  .doseme {
-    margin: 0;
-  }
-  .doseme::before {
-    display: none;
-  }
-  .pencere-no,
-  [data-yanik] > .pencere-no {
-    width: 8mm;
-    height: 10mm;
-    border-color: #000;
-    background: none;
-    box-shadow: none;
-    color: #000;
-    animation: none;
-  }
-  [data-yazdirma="gizle"],
-  .icerige-gec {
-    display: none !important;
-  }
-  .izgara {
-    display: block;
-    padding: 0;
-  }
-  h2 {
-    font-size: 24pt;
-  }
+::view-transition-new(*) {
+  animation: 420ms var(--cik) 90ms both aydinlan;
 }
-.yazdirma-basligi {
+/* Oda: hareketi KalanOda verir */
+::view-transition-old(salon) {
+  opacity: 0;
+}
+::view-transition-old(salon),
+::view-transition-new(salon),
+::view-transition-new(ust),
+::view-transition-new(konsept) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(ust),
+::view-transition-old(konsept) {
   display: none;
 }
-@media print {
-  .yazdirma-basligi {
+::view-transition-new(yazi),
+::view-transition-new(yazi-ana) {
+  mask-image: linear-gradient(100deg, #000 36%, rgb(0 0 0 / 0) 62%);
+  mask-size: 290% 100%;
+  animation: 640ms var(--cik) 150ms both isikla;
+}
+/* Dikey ekranda lamba yerine inerken çubuğun arkasından geçer: çubuk önce söner, lamba oturunca ışıkla gelir. */
+@media (max-aspect-ratio: 1/1) {
+  ::view-transition-old(ust),
+  ::view-transition-old(konsept) {
     display: block;
-    margin-bottom: 7mm;
-    font-size: 10pt;
+    animation: 140ms ease-out both karar;
   }
+  ::view-transition-new(ust),
+  ::view-transition-new(konsept) {
+    mask-image: linear-gradient(100deg, #000 36%, rgb(0 0 0 / 0) 62%);
+    mask-size: 290% 100%;
+    animation: 520ms var(--cik) 430ms both isikla;
+  }
+}
+@keyframes karar {
+  to {
+    filter: brightness(0);
+    opacity: 0;
+  }
+}
+@keyframes aydinlan {
+  from {
+    filter: brightness(0);
+  }
+}
+@keyframes isikla {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+/* ---- yüksek karşıtlık kipi: zemin ve gölge kalkınca düğme çerçevesiyle, bağlantı çizgisiyle tanınır */
+@media (forced-colors: active) {
+  .dugme,
+  .icerige-gec {
+    border: 2px solid;
+  }
+  .baglanti {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  :is(header, footer, section) svg[aria-hidden] {
+    color: CanvasText;
+  }
+  /* Logo iki kattır: gölgesi kalkınca katların arasını zemin renginde bir çizgi ayırır. */
+  :is(header, section) svg path[fill="#fff"] {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-width: 9px;
+  }
+  :is(header, section) svg stop {
+    stop-color: CanvasText;
+  }
+}
+
+/* ---- hareketi azalt: yer değiştirme yok, yalnız kısa ton değişimleri kalır */
+:root[data-hareket="az"] *,
+:root[data-hareket="az"] *::before,
+:root[data-hareket="az"] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+}
+:root[data-hareket="az"] .yanar {
+  mask-image: none;
+}
+:root[data-hareket="az"]::view-transition-group(*),
+:root[data-hareket="az"]::view-transition-old(*),
+:root[data-hareket="az"]::view-transition-new(*) {
+  animation: none !important;
 }

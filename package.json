@@ -14,8 +14,7 @@
     "lint": "eslint .",
     "test:derle": "next build && SITE_ORTAM=yayin PERAVISTA_DERLEME=.next-yayin next build",
     "test": "playwright test",
-    "film": "node gorsel-atolyesi/film-kareleri.mjs",
-    "paylasim": "node gorsel-atolyesi/paylasim.mjs",
+    "simgeler": "node araclar/simgeler.mjs",
     "pages": "node araclar/pages.mjs",
     "hazirlik": "node --env-file-if-exists=.env.local araclar/hazirlik.ts"
   },

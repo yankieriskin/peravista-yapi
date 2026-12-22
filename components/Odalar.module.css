@@ -1,0 +1,302 @@
+.odalar {
+  --aralik: 10px;
+  --panel: 100vw;
+  /* Tarayıcının çubukları açıkken de adlar (66), oda ve malzemeler (80) tek ekrana sığar. En basık telefonda oda kareden kısa olmaz, ekrandan da uzun olmaz. */
+  --boy: min(133.333vw, max(min(100vw, 100svh - var(--ust) - 60px), 100svh - var(--ust) - 146px));
+  padding: 34px 0 0;
+  overflow: clip;
+}
+.adlar {
+  position: relative;
+  overflow-x: clip; /* yalnız yanlar: klavye çerçevesi üstten ve alttan kesilmesin */
+  padding: 0 var(--kenar);
+}
+.serit {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+.serit :global(.buyuk) {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding-top: 0.08em;
+  font-size: clamp(2.125rem, 1.3rem + 3.4vw, 4rem);
+  white-space: nowrap;
+}
+/* Sönük ad: beyazın yarısı. Üstüne gelince ışık baştan geçer, ama bakılan ad kadar yanmaz: iki oda birden seçili görünmesin. */
+.serit button {
+  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.78) 36%, rgb(0 0 0 / 0.47) 62%);
+  mask-size: 290% 100%;
+  mask-position: 100% 0;
+  transition: mask-position 160ms ease-out;
+}
+/* Maske klavye çerçevesini de siler: odaktayken kalkar, ad bütün ışığıyla durur. */
+.serit button:focus-visible {
+  mask-image: none;
+}
+.isikli {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 20px;
+  color: #fff;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .serit button:hover {
+    mask-position: 0 0;
+    transition: mask-position 620ms var(--cik);
+  }
+}
+
+.sahne {
+  position: relative;
+  margin-top: 6px;
+}
+.tuval {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--boy);
+}
+.kaydirici {
+  position: relative;
+  display: flex;
+  gap: var(--aralik);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.kaydirici::-webkit-scrollbar {
+  display: none;
+}
+.kaydirici:focus-visible {
+  outline-offset: -4px;
+}
+.oda {
+  flex: 0 0 var(--panel);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.gorsel {
+  position: relative;
+  height: var(--boy);
+  overflow: clip;
+}
+/* Yazıların arkası (lib/gl/oda.ts ile aynı değerler) */
+.gorsel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.36) 36px, rgb(0 0 0 / 0) 100px),
+    linear-gradient(to top, rgb(0 0 0 / 0.42) 0, rgb(0 0 0 / 0.3) 60px, rgb(0 0 0 / 0.253) 82px, rgb(0 0 0 / 0.15) 105px, rgb(0 0 0 / 0.047) 128px, rgb(0 0 0 / 0) 150px);
+  pointer-events: none;
+}
+.gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.045);
+  transition: filter 240ms ease;
+}
+.oda[data-kapali] .gorsel img {
+  filter: brightness(0.28) saturate(0.7);
+}
+.oda[data-canli] .gorsel img {
+  opacity: 0;
+}
+.oda[data-canli] .gorsel::after {
+  content: none;
+}
+.konsept {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: var(--kenar);
+}
+.eylem {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--kenar) 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.malzeme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px var(--kenar) 8px; /* alttaki pay: klavye çerçevesi kesilmesin */
+}
+.kare {
+  position: relative;
+  display: block;
+  flex: none;
+  cursor: pointer;
+}
+.kare input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ornek {
+  width: 54px;
+  height: 54px;
+  transition: transform 200ms var(--cik);
+}
+.ornek::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 5px #000;
+  opacity: 0;
+  transform: scale(1.12);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--cik);
+}
+.kare input:checked + .ornek {
+  box-shadow: none;
+}
+.kare input:checked + .ornek::after {
+  opacity: 1;
+  transform: none;
+}
+.kare input:active + .ornek {
+  transform: scale(0.94);
+}
+.kare input:focus-visible + .ornek {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.kare[data-bekliyor] .ornek::after {
+  animation: bekle 700ms ease-in-out infinite alternate;
+}
+@keyframes bekle {
+  to {
+    opacity: 0.25;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .kare:hover .ornek {
+    transform: translateY(-3px);
+  }
+}
+.secilen {
+  display: grid;
+  flex: 1;
+  padding-left: 6px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.secilen span {
+  grid-area: 1 / 1;
+  align-self: center;
+  mask-image: linear-gradient(100deg, #000 36%, transparent 62%);
+  mask-size: 290% 100%;
+  mask-position: 100% 0;
+  transition: mask-position 160ms ease-out;
+}
+.secilen span[data-secili] {
+  mask-position: 0 0;
+  transition: mask-position 620ms var(--cik) 90ms;
+}
+:global(:root[data-hareket="az"]) .secilen span {
+  mask-image: none;
+  opacity: 0;
+}
+:global(:root[data-hareket="az"]) .secilen span[data-secili] {
+  opacity: 1;
+}
+
+/* Dört oda adı yan yana sığar. Dik tablette oda, düğmesi ve malzemeleriyle tek ekrana sığar. */
+@media (min-width: 700px) {
+  .odalar {
+    --boy: min(133.333vw, 100svh - var(--ust) - 196px);
+  }
+  .serit :global(.buyuk) {
+    font-size: min(4.72vw, 4rem);
+  }
+}
+@media (min-width: 800px) {
+  .odalar {
+    --aralik: 14px;
+    --boy: clamp(270px, 100svh - var(--ust) - 214px, min(52vw, 860px));
+    --panel: calc(var(--boy) * 1.6);
+    padding-top: 44px;
+  }
+  .serit,
+  .isikli {
+    gap: clamp(20px, 2.7vw, 38px);
+  }
+  .serit :global(.buyuk) {
+    height: 84px;
+  }
+  .kaydirici {
+    padding: 0 calc(100vw - var(--panel) - var(--kenar)) 0 var(--kenar);
+    scroll-padding-left: var(--kenar);
+    cursor: grab;
+  }
+  .kaydirici[data-tut] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+  .konsept {
+    left: 24px;
+    top: 20px;
+  }
+  .eylem {
+    inset: auto 24px 24px;
+  }
+  .malzeme {
+    padding: 20px 0 8px;
+  }
+  /* Işığı yanmayan komşu oda susar: tek parlak yer bakılan odadır. */
+  .eylem,
+  .malzeme {
+    transition: opacity 260ms ease;
+  }
+  .oda[data-yanda][data-canli] {
+    cursor: pointer;
+  }
+  .oda[data-yanda][data-canli]:not(:focus-within) :is(.eylem, .malzeme) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* Yan çevrilmiş telefon: ad ve oda birlikte sığar. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .odalar {
+    --boy: max(220px, 100svh - var(--ust) - 70px);
+    padding-top: 10px;
+  }
+  .serit :global(.buyuk) {
+    height: 54px;
+    font-size: min(4.72vw, 2.25rem);
+  }
+}
+/* Yüksek karşıtlık kipi: seçili malzemenin çerçevesi gölgeyle değil çizgiyle çizilir. */
+@media (forced-colors: active) {
+  .kare input:checked + .ornek {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  .kare input:focus-visible + .ornek {
+    outline-style: dashed;
+  }
+}

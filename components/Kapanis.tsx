@@ -1,32 +1,29 @@
-"use client";
-
-import Link from "next/link";
-import { gorselNotu, kavis } from "@/icerik/gorseller";
-import { useGorundu } from "@/lib/kancalar";
-import { Ok } from "./Ok";
-import { Resim } from "./Resim";
+import { metin } from "@/icerik/metin";
+import { GorusmeBaglantisi } from "./GorusmeBaglantisi";
+import { Isaret } from "./Logo";
 import s from "./Kapanis.module.css";
 
-/** Son çağrı: binanın dibinden yukarı bakış. Yazı gökyüzünde; bölüm görününce balkonlar yanar. */
-export function Kapanis({ baslik, dugme, yol }: { baslik: string; dugme: string; yol: string }) {
-  const ref = useGorundu<HTMLElement>(0.22);
-  const sizes = "(min-aspect-ratio: 156/100) 100vw, 156vh";
+/** Sayfanın sonu: aynı lamba sönük bekler, gelince yanar. */
+export function Kapanis() {
   return (
-    <section ref={ref} id="gorusme" className={s.kapanis} aria-labelledby="kapanis-baslik" data-yazdirma="gizle">
-      <div className={s.gorsel}>
-        <Resim kaynak={kavis.sonuk} alt="" className={s.resim} sizes={sizes} />
-        <div className={s.yanik}>
-          <Resim kaynak={kavis.yanik} alt="Örnek apartmanın dibinden yukarı bakış: üst üste dönen, alttan aydınlatılmış yuvarlak balkonlar" className={s.resim} sizes={sizes} />
-        </div>
+    <section className={s.kapanis} aria-labelledby="kapanis" data-dip>
+      <div className={s.lamba} data-yanar>
+        <span className={s.hale} />
+        <Isaret kimlik="sonuk" className={s.sonuk} />
+        <Isaret kimlik="kapanis" cizilen className={s.isaret} />
       </div>
-      <div className={s.metin}>
-        <h2 id="kapanis-baslik">{baslik}</h2>
-        <Link href={yol} className="dugme">
-          <span>{dugme}</span>
-          <Ok />
-        </Link>
+      <h2 id="kapanis" className={`${s.baslik} yanar`}>
+        {metin.kapanis.baslik}
+      </h2>
+      <div className={`${s.dugme} yanar`}>
+        <GorusmeBaglantisi>{metin.gorusme}</GorusmeBaglantisi>
       </div>
-      <p className={s.not}>{gorselNotu}</p>
+      <p className={`${s.arsa} yanar`}>
+        <span>{metin.kapanis.arsa}</span>
+        <GorusmeBaglantisi konu="arsa" className="baglanti">
+          {metin.kapanis.arsaBag}
+        </GorusmeBaglantisi>
+      </p>
     </section>
   );
 }

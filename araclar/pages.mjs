@@ -19,8 +19,6 @@ execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
   env: { ...process.env, PERAVISTA_PAGES: ADRES, PERAVISTA_DERLEME: ".next-pages", SITE_ORTAM: "", GORUSME_WEBHOOK_URL: "", GORUSME_WEBHOOK_SECRET: "" },
 });
 if (!existsSync(path.join(cikti, "index.html"))) throw new Error("Derleme çıktısı yok: .next-pages/index.html");
-// Gerçek proje yokken "Projelerimiz" adresi 404 vermeli.
-if (existsSync(path.join(cikti, "projeler/yok"))) rmSync(path.join(cikti, "projeler"), { recursive: true });
 for (const f of readdirSync(cikti, { recursive: true })) if (path.basename(f) === ".DS_Store") rmSync(path.join(cikti, f));
 // Pages, _next klasörünü bu dosya olmadan atlar.
 writeFileSync(path.join(cikti, ".nojekyll"), "");

@@ -1,0 +1,90 @@
+.anahtar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 11px;
+}
+.plaka {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 44px;
+  background: rgb(0 0 0 / 0.42);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.85);
+  transition: transform 160ms var(--cik);
+}
+.tus {
+  position: absolute;
+  inset: 5px 5px 22px;
+  background: #fff;
+  transition:
+    transform 180ms var(--cik),
+    background-color 180ms ease,
+    box-shadow 260ms ease;
+  box-shadow: 0 0 18px rgb(255 240 220 / 0.75);
+}
+.anahtar[data-acik="false"] .tus {
+  transform: translateY(17px);
+  background: #8a8a8f;
+  box-shadow: 0 0 0 rgb(255 240 220 / 0);
+}
+/* Yazı da ışıkla değişir: eskisi söner, yenisi yanar. */
+.yazi {
+  display: grid;
+  padding-left: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.yazi span {
+  grid-area: 1 / 1;
+  mask-image: linear-gradient(100deg, #000 36%, transparent 62%);
+  mask-size: 290% 100%;
+  transition: mask-position 620ms var(--cik) 60ms;
+}
+.yazi span[aria-hidden="true"] {
+  mask-position: 100% 0;
+  transition: mask-position 160ms ease-out;
+}
+:global(:root[data-hareket="az"]) .yazi span {
+  mask-image: none;
+}
+:global(:root[data-hareket="az"]) .yazi span[aria-hidden="true"] {
+  opacity: 0;
+}
+.anahtar:active .plaka {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .anahtar:hover .plaka {
+    transform: scale(1.06);
+  }
+  .anahtar[data-acik="true"]:hover .tus {
+    transform: translateY(3px);
+  }
+  .anahtar[data-acik="false"]:hover .tus {
+    transform: translateY(14px);
+  }
+}
+/* Açılışta oda daha karanlıktır: anahtar da aşağıdadır, lambayla birlikte kalkar. Betik yoksa oda da anahtar da baştan yanıktır. */
+:global(html[data-giris=""]) .anahtar .tus {
+  transform: translateY(17px);
+  background: #8a8a8f;
+  box-shadow: 0 0 0 rgb(255 240 220 / 0);
+  transition-duration: 0ms;
+}
+:global(html[data-giris=""]) .anahtar .yazi span {
+  mask-position: 0 0;
+  transition-duration: 0ms;
+}
+:global(html[data-giris=""]) .anahtar .yazi span:first-child {
+  mask-position: 100% 0;
+}
+/* Yüksek karşıtlık kipi: anahtar odanın resmi üstünde durur, kendi renklerini korur. */
+@media (forced-colors: active) {
+  .plaka {
+    forced-color-adjust: none;
+  }
+}

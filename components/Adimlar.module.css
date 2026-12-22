@@ -1,0 +1,46 @@
+.adimlar {
+  padding: var(--bolum) var(--kenar) 0;
+}
+.adim {
+  display: grid;
+  gap: 6px 32px;
+  padding: 17px 0 19px;
+}
+/* Ş ve Ç aşağı sarkar: altındaki yazı o kadar uzaklaşır. */
+.adim[data-cengel] {
+  row-gap: 13px;
+}
+.soz {
+  --sonuk: 0.38; /* sırası gelmemiş söz karanlıkta okunur; ışık gelince yanar */
+  --satir: calc(100vw - 2 * var(--kenar));
+  font-size: min(clamp(2.625rem, 1.4rem + 5.1vw, 6rem), 13vw);
+  white-space: nowrap;
+}
+/* Söz satırını baştan sona doldurur: dört satır, dört ayrı boy. */
+.soz[style] {
+  margin-left: calc(var(--sol) * -1em);
+  font-size: calc(var(--satir) / var(--en));
+}
+.ek {
+  --gecik: 110ms;
+  color: var(--duman);
+}
+@media (min-width: 800px) {
+  .soz {
+    --satir: min((100vw - 2 * var(--kenar) - 32px) * 7 / 12, 700px);
+  }
+  .adim {
+    grid-template-columns: 7fr 5fr;
+    align-items: baseline;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .adimlar ol:hover .soz {
+    mask-position: 100% 0;
+    transition: mask-position 380ms var(--cik);
+  }
+  .adimlar ol .adim:hover .soz {
+    mask-position: 0 0;
+    transition: mask-position 620ms var(--cik);
+  }
+}

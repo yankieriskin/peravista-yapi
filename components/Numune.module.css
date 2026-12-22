@@ -1,0 +1,15 @@
+.numune {
+  position: relative;
+  display: block;
+  flex: none;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.42); /* siyah meşe siyah zeminde kaybolmasın */
+}
+.numune > span {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  clip-path: polygon(0 0, 68% 0, 32% 100%, 0 100%);
+}
+.numune > span + span {
+  clip-path: polygon(68% 0, 100% 0, 100% 100%, 32% 100%);
+}

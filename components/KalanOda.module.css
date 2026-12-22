@@ -1,0 +1,40 @@
+.tam {
+  /* Lambanın karedeki yeri: ışık oradan yayılır */
+  --ix: 52%;
+  --iy: 26%;
+  position: absolute;
+  inset: 0;
+  /* Telefonda oda biraz yukarı alınır: lamba başlığa, koltuk yazının üstüne yaklaşır. */
+  top: calc(var(--oda-boy) * -0.055);
+  width: 100%;
+  height: calc(100% + var(--oda-boy) * 0.055);
+}
+.tam img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% 12%;
+  transform: scale(1.03);
+  transform-origin: 36% 12%;
+}
+@media (min-aspect-ratio: 1/1) {
+  .tam {
+    --ix: 50%;
+    --iy: 21%;
+    top: 0;
+    height: 100%;
+  }
+  .tam img {
+    object-position: 50% 30%;
+    transform-origin: 50% 30%;
+  }
+}
+/* Çok basık ekranda lamba üstten kesilmesin (lib/gl/giris.ts ile aynı oran) */
+@media (min-aspect-ratio: 2/1) {
+  .tam img {
+    object-position: 50% 14%;
+    transform-origin: 50% 14%;
+  }
+}

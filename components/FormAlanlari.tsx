@@ -1,26 +1,32 @@
-import type { ReactNode } from "react";
-import { konuAdlari, konular, type FormDegerleri } from "@/lib/gorusme/tipler";
+import { metin as yazi } from "@/icerik/metin";
+import { konuAdlari, konular, secimBul, type FormDegerleri } from "@/lib/gorusme/tipler";
+import { Numune } from "./Numune";
 import s from "./GorusmeFormu.module.css";
 
 export type AlanHatalari = Partial<Record<keyof FormDegerleri, string>>;
 
 type Ozellik = {
-  /** Aynı sayfada iki form (gerçek ve örnek) çakışmasın diye kimlik öneki */
+  /** Aynı sayfada iki form çakışmasın diye kimlik öneki */
   on: string;
   degerler: FormDegerleri;
+  /** Sitede beğenilen malzeme; yalnız konusu o oda olarak kaldıkça görünür */
+  secim?: string;
   hatalar?: AlanHatalari;
   kapali?: boolean;
+  /** Kapalı alana dokunulunca: neden yazılamadığı söylenir */
+  kapaliyaDokununca?: () => void;
   degistir?: (d: Partial<FormDegerleri>) => void;
-  children?: ReactNode;
 };
 
-/** Görüşme formunun alanları. Hem gerçek form hem örnek akış bunu çizer. */
-export function FormAlanlari({ on, degerler: d, hatalar = {}, kapali, degistir, children }: Ozellik) {
-  const metin = (ad: "telefon" | "ad" | "yer") => ({
+/** Görüşme formunun alanları: konu, telefon, ad. Hem gerçek form hem önizleme bunu çizer. */
+export function FormAlanlari({ on, degerler: d, secim, hatalar = {}, kapali, kapaliyaDokununca, degistir }: Ozellik) {
+  const begendigi = secim?.startsWith(`${d.konu}-`) ? secimBul(secim) : null;
+  const metin = (ad: "telefon" | "ad") => ({
     id: `${on}-${ad}`,
     name: ad,
     value: d[ad],
     readOnly: !degistir,
+    disabled: kapali,
     "aria-invalid": hatalar[ad] ? true : undefined,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => degistir?.({ [ad]: e.target.value }),
   });
@@ -31,12 +37,9 @@ export function FormAlanlari({ on, degerler: d, hatalar = {}, kapali, degistir, 
       </p>
     );
   return (
-    <fieldset className={s.alanlar} disabled={kapali}>
-      <legend className="yalniz-okuyucu">Görüşme talebi</legend>
-      <div role="radiogroup" aria-labelledby={`${on}-konu`} className={s.konu}>
-        <p id={`${on}-konu`} className={s.etiket}>
-          Ne hakkında konuşalım?
-        </p>
+    <div className={s.alanlar}>
+      <fieldset className={s.konu}>
+        <legend className={s.etiket}>Neresi için?</legend>
         <div className={s.secenekler}>
           {konular.map((k) => (
             <label key={k}>
@@ -45,45 +48,40 @@ export function FormAlanlari({ on, degerler: d, hatalar = {}, kapali, degistir, 
             </label>
           ))}
         </div>
+        {begendigi && (
+          <p className={s.begendigi}>
+            <Numune parca={begendigi.parca} className={s.numune!} />
+            {begendigi.ad}
+          </p>
+        )}
         {hata("konu")}
-      </div>
-
-      <div className={s.alan}>
+      </fieldset>
+      <div className={s.alan} onClick={kapali ? kapaliyaDokununca : undefined}>
         <label htmlFor={`${on}-telefon`} className={s.etiket}>
-          Geri aranacak telefon
+          Telefonunuz
         </label>
         <input
           {...metin("telefon")}
           type="tel"
           inputMode="tel"
           autoComplete="tel"
+          placeholder="05xx xxx xx xx"
           required
           maxLength={32}
-          aria-describedby={`${on}-telefon-ornek${hatalar.telefon ? ` ${on}-telefon-hata` : ""}`}
+          aria-describedby={`${hatalar.telefon ? `${on}-telefon-hata ` : ""}${on}-telefon-not`}
         />
-        <p id={`${on}-telefon-ornek`} className={s.yardim}>
-          Örnek: <span>05xx xxx xx xx</span> ya da <span>+90 5xx xxx xx xx</span>
-        </p>
         {hata("telefon")}
+        <p id={`${on}-telefon-not`} className={s.alanNotu}>
+          {yazi.form.sonra}
+        </p>
       </div>
-
-      <div className={s.ikili}>
-        <div className={s.alan}>
-          <label htmlFor={`${on}-ad`} className={s.etiket}>
-            Adınız <span>isteğe bağlı</span>
-          </label>
-          <input {...metin("ad")} type="text" autoComplete="name" maxLength={80} aria-describedby={hatalar.ad ? `${on}-ad-hata` : undefined} />
-          {hata("ad")}
-        </div>
-        <div className={s.alan}>
-          <label htmlFor={`${on}-yer`} className={s.etiket}>
-            İl / ilçe <span>isteğe bağlı</span>
-          </label>
-          <input {...metin("yer")} type="text" autoComplete="address-level2" maxLength={80} aria-describedby={hatalar.yer ? `${on}-yer-hata` : undefined} />
-          {hata("yer")}
-        </div>
+      <div className={s.alan} onClick={kapali ? kapaliyaDokununca : undefined}>
+        <label htmlFor={`${on}-ad`} className={s.etiket}>
+          Adınız <span>isteğe bağlı</span>
+        </label>
+        <input {...metin("ad")} type="text" autoComplete="name" maxLength={80} aria-describedby={hatalar.ad ? `${on}-ad-hata` : undefined} />
+        {hata("ad")}
       </div>
-      {children}
-    </fieldset>
+    </div>
   );
 }

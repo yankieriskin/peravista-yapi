@@ -2,7 +2,6 @@
 // Eksik kalan gerçek bilgileri listeler; engelleyici eksik varsa 1 koduyla çıkar. Gizli değerleri yazdırmaz.
 import { aydinlatma } from "../icerik/belgeler.ts";
 import { kurum } from "../icerik/kurum.ts";
-import { yayindakiProjeler } from "../icerik/projeler.ts";
 
 const env = process.env;
 const adres = env.GORUSME_WEBHOOK_URL?.trim() ?? "";
@@ -18,8 +17,7 @@ if (!kurum.ticariUnvan) engel.push("Ticari unvan doğrulanmadı (icerik/kurum.ts
 if (!kurum.telefon && !kurum.eposta) engel.push("Doğrulanmış telefon ya da e-posta yok: form dışında iletişim yolu görünmüyor.");
 if (!kurum.adres) not.push("Açık adres yok; altbilgide gösterilmiyor.");
 if (!kurum.whatsapp) not.push("WhatsApp numarası yok; bağlantı gösterilmiyor.");
-if (yayindakiProjeler.length === 0) not.push("Belgelenmiş proje yok; “Projelerimiz” menüde, haritada ve sayfa olarak kapalı.");
-not.push("Logo geçici kimliktir: components/Imza.tsx, app/icon.svg, public/peravista/pv.svg.");
+not.push("Oda görselleri konsepttir. Gerçek iş fotoğrafı gelince icerik/odalar.ts içinden değiştirilir.");
 
 console.log(engel.length ? "YAYINDAN ÖNCE TAMAMLANMALI" : "Engelleyici eksik yok.");
 for (const e of engel) console.log("  ✗ " + e);

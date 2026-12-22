@@ -2,29 +2,43 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { hizmetler, hizmetSirasi } from "@/icerik/hizmetler";
-import { mesajlar, type FormDegerleri, type GorusmeYaniti, type Konu } from "@/lib/gorusme/tipler";
+import { metin } from "@/icerik/metin";
+import { konuyuBildir } from "@/lib/gorusme/konu";
+import { mesajlar, telefonMesaji, type FormDegerleri, type GorusmeYaniti, type Konu } from "@/lib/gorusme/tipler";
 import { olay } from "@/lib/olay";
-import { telefonuDuzelt } from "@/lib/telefon";
 import { FormAlanlari, type AlanHatalari } from "./FormAlanlari";
-import { Ok } from "./Ok";
 import s from "./GorusmeFormu.module.css";
 
 const ZAMAN_ASIMI = 12_000;
 
 type Durum = { ad: "bos" } | { ad: "gidiyor" } | { ad: "hata"; mesaj: string } | { ad: "alindi" };
 
+type Kisi = { telefon: string; ad: string };
+type Ozellik = {
+  konu: Konu;
+  secim?: string;
+  aydinlatma: readonly string[];
+  /** Pencere kapanıp açılınca yazılanlar kaybolmasın; yalnız bellekte durur */
+  kisi?: Kisi;
+  kisiDegisti?: (k: Kisi) => void;
+  /** Pencerenin içindeyse kapatır; sayfada yoktur */
+  kapat?: () => void;
+};
+
 /** Yalnız teslim kanalı ve onaylı aydınlatma metni hazırken çizilir. */
-export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: readonly string[] }) {
-  const [degerler, setDegerler] = useState<FormDegerleri>({ konu, telefon: "", ad: "", yer: "" });
+export function GorusmeFormu({ konu, secim, aydinlatma, kisi, kisiDegisti, kapat }: Ozellik) {
+  const [degerler, setDegerler] = useState<FormDegerleri>({ konu, telefon: "", ad: "", ...kisi });
   const [hatalar, setHatalar] = useState<AlanHatalari>({});
   const [durum, setDurum] = useState<Durum>({ ad: "bos" });
   const form = useRef<HTMLFormElement>(null);
-  const sonuc = useRef<HTMLHeadingElement>(null);
+  const sonuc = useRef<HTMLParagraphElement>(null);
   const mesgul = useRef(false);
   const basladi = useRef(false);
   const istekNo = useRef<string | null>(null);
+  // Beğenilen malzeme yalnız konu o oda olarak kaldıkça gider.
+  const gecerliSecim = secim?.startsWith(`${degerler.konu}-`) ? secim : "";
 
+  useKonuIsigi(degerler.konu);
   useEffect(() => {
     if (durum.ad === "alindi") sonuc.current?.focus();
   }, [durum.ad]);
@@ -32,27 +46,27 @@ export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: rea
   const alanHatasi = (h: AlanHatalari) => {
     setHatalar(h);
     setDurum({ ad: "bos" });
-    const ilk = (["konu", "telefon", "ad", "yer"] as const).find((a) => h[a]);
+    const ilk = (["konu", "telefon", "ad"] as const).find((a) => h[a]);
     if (ilk) requestAnimationFrame(() => form.current?.querySelector<HTMLInputElement>(`[name="${ilk}"]`)?.focus());
   };
 
   const gonder = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (mesgul.current) return; // çift gönderim
-    if (!degerler.telefon.trim()) return alanHatasi({ telefon: mesajlar.telefonBos });
-    if (!telefonuDuzelt(degerler.telefon)) return alanHatasi({ telefon: mesajlar.telefonHatali });
+    const telefon = telefonMesaji(degerler.telefon);
+    if (telefon) return alanHatasi({ telefon });
 
     mesgul.current = true;
     setHatalar({});
     setDurum({ ad: "gidiyor" });
     // Yanıt gelmeyen bir deneme yinelenirse alıcı taraf aynı talebi tanısın.
-    istekNo.current ??= crypto.randomUUID();
+    istekNo.current ??= crypto.randomUUID?.() ?? null;
     const web = new FormData(e.currentTarget).get("web");
     try {
       const yanit = await fetch("/api/gorusme", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...degerler, istekNo: istekNo.current, web: typeof web === "string" ? web : "" }),
+        body: JSON.stringify({ ...degerler, secim: gecerliSecim, istekNo: istekNo.current ?? undefined, web: typeof web === "string" ? web : "" }),
         signal: AbortSignal.timeout(ZAMAN_ASIMI),
       });
       const veri = (await yanit.json()) as GorusmeYaniti;
@@ -68,7 +82,7 @@ export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: rea
     }
   };
 
-  if (durum.ad === "alindi") return <Alindi baslikRef={sonuc} />;
+  if (durum.ad === "alindi") return <Alindi ref={sonuc} kapat={kapat} />;
 
   const gidiyor = durum.ad === "gidiyor";
   return (
@@ -88,9 +102,12 @@ export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: rea
       <FormAlanlari
         on="gorusme"
         degerler={degerler}
+        secim={secim}
         hatalar={hatalar}
         degistir={(d) => {
-          setDegerler((o) => ({ ...o, ...d }));
+          const yeni = { ...degerler, ...d };
+          setDegerler(yeni);
+          kisiDegisti?.({ telefon: yeni.telefon, ad: yeni.ad });
           const [alan] = Object.keys(d) as (keyof FormDegerleri)[];
           if (alan && hatalar[alan]) setHatalar((h) => ({ ...h, [alan]: undefined }));
         }}
@@ -101,7 +118,7 @@ export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: rea
         </label>
       </div>
       <Gonder gidiyor={gidiyor} mesaj={durum.ad === "hata" ? durum.mesaj : ""} />
-      <p className={s.not}>Bu formda tapu ya da ada-parsel bilgisi istemiyoruz.</p>
+      <TapuNotu konu={degerler.konu} />
       <details className={s.aydinlatma}>
         <summary>Aydınlatma metni</summary>
         {aydinlatma.map((p) => (
@@ -112,35 +129,57 @@ export function GorusmeFormu({ konu, aydinlatma }: { konu: Konu; aydinlatma: rea
   );
 }
 
-export function Gonder({ gidiyor, mesaj, ornek }: { gidiyor: boolean; mesaj: string; ornek?: boolean }) {
+/** Seçilen konuyu sayfadaki odaya bildirir. */
+export function useKonuIsigi(konu: Konu) {
+  useEffect(() => konuyuBildir(konu), [konu]);
+  useEffect(() => () => konuyuBildir(null), []);
+}
+
+export function TapuNotu({ konu }: { konu: Konu }) {
+  return konu === "arsa" && <p className={s.not}>Bu formda tapu ya da ada-parsel bilgisi istemiyoruz.</p>;
+}
+
+type GonderOzellik = {
+  gidiyor: boolean;
+  mesaj: string;
+  /** Önizlemede düğme göndermez; bunu söyler */
+  onizle?: () => void;
+  bilgi?: string;
+};
+export function Gonder({ gidiyor, mesaj, onizle, bilgi }: GonderOzellik) {
   return (
     <div className={s.gonder}>
-      <button type={ornek ? "button" : "submit"} className="dugme" aria-disabled={gidiyor || undefined} disabled={ornek}>
-        <span>{gidiyor ? "Gönderiliyor…" : mesaj ? "Tekrar dene" : "Görüşme iste"}</span>
-        {!gidiyor && <Ok />}
-      </button>
-      <p role={ornek ? undefined : "alert"} className={s.genelHata}>
+      <p role={onizle ? undefined : "alert"} className={s.genelHata}>
         {mesaj}
       </p>
+      {onizle && (
+        <p role="status" className={s.bilgi}>
+          {bilgi}
+        </p>
+      )}
+      <button type={onizle ? "button" : "submit"} className="dugme" aria-disabled={gidiyor || undefined} onClick={onizle}>
+        {gidiyor ? "Gönderiliyor…" : mesaj ? "Tekrar dene" : metin.gorusme}
+      </button>
     </div>
   );
 }
 
-export function Alindi({ baslikRef, ornek }: { baslikRef?: React.Ref<HTMLHeadingElement>; ornek?: boolean }) {
+/** Talep alındıktan sonra: ne olacağı ve geri dönüş yolu. Pencerede pencereyi kapatır, sayfada ana sayfaya götürür. */
+export function Alindi({ ref, kapat }: { ref?: React.Ref<HTMLParagraphElement>; kapat?: () => void }) {
   return (
     <div className={s.alindi} data-alindi>
-      <h2 ref={baslikRef} tabIndex={-1}>
+      <p ref={ref} tabIndex={-1} className="buyuk">
         {mesajlar.alindi}
-      </h2>
-      <p>Görüşmeden önce soru listesine bir kez daha bakabilirsiniz.</p>
-      {!ornek && (
-        <p className={s.baglantilar}>
-          {hizmetSirasi.map((t) => (
-            <Link key={t} href={`${hizmetler[t].yol}#liste`} className="metin-baglanti">
-              {{ arsa: "Arsa soruları", daire: "Tadilat soruları", bina: "Bina soruları" }[t]}
-            </Link>
-          ))}
-        </p>
+      </p>
+      <p>{metin.form.alindi}</p>
+      {kapat ? (
+        <button type="button" className="baglanti" onClick={kapat}>
+          {metin.form.odalara}
+        </button>
+      ) : (
+        <Link href="/" className="baglanti">
+          {metin.form.anaSayfa}
+        </Link>
       )}
     </div>
   );

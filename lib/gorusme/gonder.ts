@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import type { TeslimAyari } from "@/lib/ortam";
 import type { GorusmeTalebi } from "./sema";
+import { secimBul } from "./tipler";
 
 const ZAMAN_ASIMI = 8_000;
 
@@ -19,7 +20,7 @@ export async function gorusmeyiTeslimEt(talep: GorusmeTalebi, ayar: TeslimAyari)
     konu: talep.konu,
     telefon: talep.telefon,
     ad: talep.ad || null,
-    ilIlce: talep.yer || null,
+    begendigi: secimBul(talep.secim)?.ad ?? null,
     aydinlatmaSurumu: ayar.aydinlatma.surum,
   });
   const imza = createHmac("sha256", ayar.sir).update(`${zaman}.${govde}`).digest("hex");

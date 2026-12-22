@@ -1,0 +1,97 @@
+.oda {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--oda-boy);
+  overflow: clip;
+}
+.sahne {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+/* Söndürmek hemen olur; yanınca ışık lambadan odaya yayılır. */
+.yanik {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 130ms ease-out;
+}
+.oda[data-acik] .yanik {
+  opacity: 1;
+  transition-duration: 0ms;
+}
+.sahne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.74) 0, rgb(0 0 0 / 0.54) 45px, rgb(0 0 0 / 0) 90px),
+    linear-gradient(to top, #000 0, rgb(0 0 0 / 0.72) 24%, rgb(0 0 0 / 0) 60%);
+}
+.konsept {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: var(--kenar);
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 2 * var(--kenar) - var(--logo-en) - 8px); /* yazı büyütülünce logoya binmez, iki satır olur */
+  height: var(--ust);
+  text-align: right;
+}
+@media (min-width: 600px) {
+  .sahne::after {
+    background:
+      radial-gradient(440px 122px at 0 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(440px 122px at 100% 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%),
+      linear-gradient(to top, #000 0, rgb(0 0 0 / 0.42) 18%, rgb(0 0 0 / 0) 46%),
+      radial-gradient(80% 80% at 0 100%, rgb(0 0 0 / 0.84) 0, rgb(0 0 0 / 0.6) 44%, rgb(0 0 0 / 0) 100%);
+  }
+}
+.yazi {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  padding: calc(var(--ust) + 24px) var(--kenar) 34px;
+}
+.yazi h1 {
+  max-width: 11ch;
+  padding-block: 0.2em; /* maske İ ve Ğ üstünü kesmesin */
+  margin-block: -0.2em;
+  font-size: min(clamp(2.75rem, 1.6rem + 5vw, 6rem), 22vw);
+}
+/* Ana sayfaya giderken yazı çekilir, oda kalır. */
+.oda[data-cikis] .yazi {
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+/* Önce lamba yanar, yazı onun ışığıyla gelir. Söndürmek hemen olur. */
+.oda[data-acik]:not([data-cikis]) .yazi :is(h1, h1 + p) {
+  mask-image: linear-gradient(100deg, #000 36%, transparent 62%);
+  mask-size: 290% 100%;
+  animation: gel 760ms var(--cik) 140ms both;
+}
+@keyframes gel {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+.dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 25px; /* ana sayfadaki aralık: 14 + anahtarın 11 piksellik dokunma payı */
+  margin-top: 10px;
+}
+.dugmeler > a {
+  flex: none;
+}
+/* Anahtarın görünmeyen dokunma payı satırı bozmasın, alta inince de kenara otursun. */
+.dugmeler > button {
+  margin-inline: -11px;
+}

@@ -1,0 +1,193 @@
+.giris {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--oda-boy);
+  overflow: clip;
+  background: #000;
+}
+.oda,
+.tuval,
+.perde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.oda {
+  overflow: clip;
+}
+/* Tuval, KalanOda.module.css içindeki tam kareyle aynı yerde durur. */
+.tuval {
+  top: calc(var(--oda-boy) * -0.055);
+  height: calc(100% + var(--oda-boy) * 0.055);
+}
+.lambaPayi {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 29%;
+  pointer-events: none;
+}
+.resim img {
+  transition: filter 260ms ease;
+}
+.giris[data-acik="false"] .resim img {
+  filter: brightness(0.3) saturate(0.7);
+}
+.tuval {
+  visibility: hidden;
+}
+.giris[data-sahne] .tuval {
+  visibility: visible;
+}
+.giris[data-sahne] .resim {
+  visibility: hidden;
+}
+/* Yazı parkenin üstüne oturur; oda orada siyaha iner ve sayfaya karışır. */
+.perde {
+  background:
+    linear-gradient(to top, #000 0, rgb(0 0 0 / 0.86) 14%, rgb(0 0 0 / 0.52) 31%, rgb(0 0 0 / 0) 50%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.74) 0, rgb(0 0 0 / 0.54) 45px, rgb(0 0 0 / 0) 90px);
+  pointer-events: none;
+}
+.yazi {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--kenar) max(26px, env(safe-area-inset-bottom));
+}
+.alt {
+  --gecik: 90ms;
+  margin-top: 14px;
+  max-width: 34ch;
+  color: rgb(255 255 255 / 0.9);
+}
+/* Yazı maskesi kutunun dışını keser. Kutu görünmeden büyür ki düğmenin yayılan ışığı kesilmesin; yerleşim değişmez. */
+.dugmeler {
+  --gecik: 170ms;
+  --ust-ara: 22px;
+  --pay: min(60px, var(--kenar));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 60px var(--pay);
+  margin: calc(var(--ust-ara) - 60px) calc(var(--pay) * -1) -60px;
+  pointer-events: none;
+}
+.dugmeler > * {
+  pointer-events: auto;
+}
+.dugmeler > a {
+  flex: none;
+}
+/* Üst çubuğun boş kalan sağ ucunda durur, sayfayla birlikte gider. */
+.konsept {
+  position: absolute;
+  top: 0;
+  right: var(--kenar);
+  display: flex;
+  align-items: center;
+  height: var(--ust);
+}
+/* Söz ilk andan okunur: ışık gelene dek sönük durur. */
+.yazi :global(.yanar) {
+  --sonuk: 0.5;
+}
+.yazi h1:global(.yanar) {
+  --sonuk: 0.4;
+}
+
+@media (max-width: 379px) {
+  .dugmeler {
+    column-gap: 10px;
+  }
+  .dugmeler > a {
+    padding: 0 20px;
+  }
+}
+
+/* Açılış: yalnız html[data-giris] varken. Betik yoksa oda baştan yanıktır. */
+.isaret {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: min(46vw, 34vh, 300px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  display: none;
+  pointer-events: none;
+}
+:global(html:is([data-giris=""], [data-giris="yan"])) .isaret {
+  display: block;
+}
+:global(html[data-giris=""]) .resim,
+:global(html[data-giris=""]) .giris:not([data-sahne]) .perde {
+  opacity: 0;
+}
+:global(html[data-giris="yan"]) .isaret {
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.giris[data-sahne] .isaret {
+  display: none;
+}
+.isaret :global(.serit-p),
+.isaret :global(.serit-v) {
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+  animation: ciz 520ms cubic-bezier(0.6, 0, 0.3, 1) 60ms forwards;
+}
+.isaret :global(.serit-v) {
+  animation-duration: 440ms;
+  animation-delay: 400ms;
+}
+:global(html[data-giris=""]) .giris :global(.yanar) {
+  mask-position: 100% 0;
+  transition-duration: 0ms;
+}
+@keyframes ciz {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Dik tablet: yazı sol altta kalır, odanın geri kalanı aydınlıktır. Üstte yalnız iki köşe koyulaşır: lamba hiç grileşmez. */
+@media (min-width: 600px) {
+  .perde {
+    background:
+      linear-gradient(to top, #000 0, rgb(0 0 0 / 0.42) 13%, rgb(0 0 0 / 0) 30%),
+      radial-gradient(96% 46% at 0 100%, rgb(0 0 0 / 0.86) 0, rgb(0 0 0 / 0.6) 44%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(440px 122px at 0 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(440px 122px at 100% 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .tuval {
+    top: 0;
+    height: 100%;
+  }
+  .perde {
+    background:
+      linear-gradient(to top, #000 0, rgb(0 0 0 / 0.34) 15%, rgb(0 0 0 / 0) 34%),
+      radial-gradient(74% 92% at 0 100%, rgb(0 0 0 / 0.84) 0, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(440px 122px at 0 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(440px 122px at 100% 0, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 45%, rgb(0 0 0 / 0) 100%);
+  }
+  .yazi {
+    padding-bottom: 44px;
+  }
+}
+/* Yan çevrilmiş telefon */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .yazi {
+    padding-bottom: 20px;
+  }
+  .yazi h1 {
+    font-size: clamp(2.5rem, 15.5vh, 4.25rem);
+  }
+  .alt {
+    margin-top: 8px;
+  }
+  .dugmeler {
+    --ust-ara: 14px;
+  }
+}
