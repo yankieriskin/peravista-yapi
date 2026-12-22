@@ -1,10 +1,11 @@
+import { dosya } from "@/lib/yol";
 import type { OdaAni } from "./an";
 
 /**
  * Odanın hareket motoru. Her işin öncesi ve sonrası hazır karedir; gölgelendirici aradaki işi yapar.
  * Oda gerçek ölçülü bir kutudur: kamera kıpırdayınca duvar, zemin ve tavan doğru perspektifle kayar.
  */
-const KOK = "/peravista/daire";
+const KOK = dosya("/peravista/daire");
 /** Kare 1800 x 1200 birimdir, sol üst köşesi (-1000, -540). `dikey` aynı karenin telefon kesiti. */
 const KARE = { genis: { x0: -1000, en: 1800 }, dikey: { x0: -620, en: 1000 } } as const;
 const [Y0, BOY] = [-540, 1200];

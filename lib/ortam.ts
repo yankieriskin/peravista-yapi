@@ -1,8 +1,9 @@
 import "server-only";
 import { aydinlatma, type Aydinlatma } from "@/icerik/belgeler";
+import { SUNUCUSUZ } from "@/lib/yol";
 
 /** Yalnız `SITE_ORTAM=yayin` siteyi dizine açar. */
-export const yayinda = process.env.SITE_ORTAM === "yayin";
+export const yayinda = process.env.SITE_ORTAM === "yayin" && !SUNUCUSUZ;
 
 const YEREL = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -11,7 +12,7 @@ export type TeslimDurumu = { hazir: true; ayar: TeslimAyari } | { hazir: false; 
 
 /** Teslim kanalı ve onaylı aydınlatma metni birlikte yoksa form önizlemede kalır. */
 export function teslimDurumu(): TeslimDurumu {
-  const eksikler: string[] = [];
+  const eksikler: string[] = SUNUCUSUZ ? ["Talebi teslim edecek sunucu"] : [];
   const adres = process.env.GORUSME_WEBHOOK_URL?.trim();
   const sir = process.env.GORUSME_WEBHOOK_SECRET?.trim() ?? "";
   let hedef: URL | null = null;

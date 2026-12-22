@@ -16,6 +16,7 @@
     "test": "playwright test",
     "film": "node gorsel-atolyesi/film-kareleri.mjs",
     "paylasim": "node gorsel-atolyesi/paylasim.mjs",
+    "pages": "node araclar/pages.mjs",
     "hazirlik": "node --env-file-if-exists=.env.local araclar/hazirlik.ts"
   },
   "dependencies": {

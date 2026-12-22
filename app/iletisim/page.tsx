@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { FormOnizleme } from "@/components/FormOnizleme";
 import { GorusmeFormu } from "@/components/GorusmeFormu";
+import { KonuluOnizleme } from "@/components/KonuluOnizleme";
 import { Resim } from "@/components/Resim";
 import { gorselNotu, kapi } from "@/icerik/gorseller";
 import { hizmetler } from "@/icerik/hizmetler";
@@ -8,6 +10,7 @@ import { kurum } from "@/icerik/kurum";
 import { konular, type Konu } from "@/lib/gorusme/tipler";
 import { sayfaMeta } from "@/lib/meta";
 import { teslimDurumu } from "@/lib/ortam";
+import { SUNUCUSUZ } from "@/lib/yol";
 import s from "./page.module.css";
 
 export const metadata = sayfaMeta({
@@ -17,7 +20,7 @@ export const metadata = sayfaMeta({
 });
 
 export default async function Iletisim({ searchParams }: PageProps<"/iletisim">) {
-  const { konu: ham } = await searchParams;
+  const ham = SUNUCUSUZ ? undefined : (await searchParams).konu;
   const konu: Konu = konular.find((k) => k === ham) ?? "belirsiz";
   const teslim = teslimDurumu();
   const hizmet = hizmetler[konu === "belirsiz" ? "arsa" : konu];
@@ -48,6 +51,10 @@ export default async function Iletisim({ searchParams }: PageProps<"/iletisim">)
       <div className={s.form}>
         {teslim.hazir ? (
           <GorusmeFormu key={konu} konu={konu} aydinlatma={teslim.ayar.aydinlatma.paragraflar} />
+        ) : SUNUCUSUZ ? (
+          <Suspense fallback={<FormOnizleme konu={konu} />}>
+            <KonuluOnizleme />
+          </Suspense>
         ) : (
           <FormOnizleme key={konu} konu={konu} />
         )}

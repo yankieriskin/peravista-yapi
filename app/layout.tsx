@@ -5,11 +5,12 @@ import { hizmetler, hizmetSirasi } from "@/icerik/hizmetler";
 import { kurum } from "@/icerik/kurum";
 import { yayindakiProjeler } from "@/icerik/projeler";
 import { yayinda } from "@/lib/ortam";
+import { SUNUCUSUZ } from "@/lib/yol";
 import { yaziDegiskenleri } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(kurum.kok),
+  metadataBase: new URL((SUNUCUSUZ && process.env.PERAVISTA_KOK) || kurum.kok),
   title: kurum.ad,
   applicationName: kurum.ad,
   twitter: { card: "summary_large_image" },

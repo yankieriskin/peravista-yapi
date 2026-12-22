@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent } from "react";
+import { sade } from "@/lib/yol";
 
 const bos = () => () => {};
 
@@ -45,7 +46,7 @@ export function useKonumuKoru(yol: string) {
     const tik = () => n.yerler.set(n.kayit, scrollY);
     const geri = () => {
       n.kayit = kayit();
-      n.donus = location.pathname === n.yol ? undefined : n.yerler.get(n.kayit);
+      n.donus = sade(location.pathname) === n.yol ? undefined : n.yerler.get(n.kayit);
     };
     addEventListener("click", tik, true);
     addEventListener("popstate", geri);

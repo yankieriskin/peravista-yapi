@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { arsa } from "@/icerik/gorseller";
 import { DIKEY } from "@/lib/gorsel";
+import { dosya } from "@/lib/yol";
 import { Resim } from "./Resim";
 import s from "./Bina.module.css";
 
@@ -11,10 +12,10 @@ export function Cizim({ sizes, oncelikli, alt = "", cizimRef, onError, className
     <>
       <Resim kaynak={arsa.zemin} sizes={sizes} oncelikli={oncelikli} alt={alt} className={s.katman} katman="arsa" />
       <picture>
-        <source media={DIKEY} srcSet={arsa.cizim.dikey} />
+        <source media={DIKEY} srcSet={dosya(arsa.cizim.dikey)} />
         <img
           ref={cizimRef}
-          src={arsa.cizim.genis}
+          src={dosya(arsa.cizim.genis)}
           alt=""
           width={2250}
           height={1240}

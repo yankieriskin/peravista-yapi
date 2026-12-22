@@ -6,11 +6,14 @@ import { Ok } from "@/components/Ok";
 import { hizmetler } from "@/icerik/hizmetler";
 import { yayindakiProjeler } from "@/icerik/projeler";
 import { sayfaMeta } from "@/lib/meta";
+import { SUNUCUSUZ, dosya } from "@/lib/yol";
 import s from "../projeler.module.css";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // Sunucusuz derleme en az bir sayfa ister; "yok" 404 içeriğidir ve araclar/pages.mjs onu siler.
+  if (SUNUCUSUZ && yayindakiProjeler.length === 0) return [{ slug: "yok" }];
   return yayindakiProjeler.map((p) => ({ slug: p.slug }));
 }
 
@@ -43,7 +46,7 @@ export default async function ProjeSayfasi({ params }: PageProps<"/projeler/[slu
       </dl>
       {p.fotograflar.map((f, i) => (
         <figure key={f.yol}>
-          <Image src={f.yol} width={f.en} height={f.boy} alt={f.alt} sizes="(min-width: 900px) 88vw, 100vw" loading={i === 0 ? "eager" : "lazy"} />
+          <Image src={dosya(f.yol)} width={f.en} height={f.boy} alt={f.alt} sizes="(min-width: 900px) 88vw, 100vw" loading={i === 0 ? "eager" : "lazy"} />
           <figcaption>Saha fotoğrafı, {f.tarih}</figcaption>
         </figure>
       ))}

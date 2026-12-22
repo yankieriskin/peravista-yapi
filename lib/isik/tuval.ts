@@ -1,3 +1,4 @@
+import { dosya } from "@/lib/yol";
 import type { Durum } from "./film";
 import sabit from "./sabitler.json";
 
@@ -81,7 +82,7 @@ export function yukle(ad: KareAdi, ekranEni: number): Promise<Kaynak | null> {
       if (!a || en > a.gl.getParameter(a.gl.MAX_TEXTURE_SIZE)) return null;
       const resimler = await Promise.all(
         [0, 1, 2, 3].map(async (i) => {
-          const y = await fetch(`/peravista/aksam/${ad}-doku${i}-${en}.avif`);
+          const y = await fetch(dosya(`/peravista/aksam/${ad}-doku${i}-${en}.avif`));
           if (!y.ok) throw new Error("doku yok");
           return createImageBitmap(await y.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
         }),

@@ -25,6 +25,15 @@ npm run hazirlik     # yayından önce eksik kalanlar
 Testler sahte bir teslim sunucusunu kendisi açar, gerçek adrese istek atmaz. Yüklü Chrome ile çalıştırmak için
 `CHROME_YOLU` değişkenine Chrome’un yolunu verin; yoksa `npx playwright install chromium`.
 
+
+## GitHub Pages kopyası
+
+`npm run pages -- --yukle` siteyi sunucusuz derler ve `gh-pages` dalına gönderir: https://yankieriskin.github.io/peravista-yapi/
+
+- Yalnız önizlemedir. Form talep almaz, sayfalar arama motorlarına kapalıdır (`noindex`).
+- Gerçek form için sunucu gerekir; asıl yayın `npm run build` ve `npm run start` ile çalışan bir yere yapılır.
+- `*.sunucu.ts` dosyaları bu kopyaya girmez. Alt klasör yolu `lib/yol.ts` içindedir.
+
 ## İçeriği değiştirme
 
 | Ne | Nerede |

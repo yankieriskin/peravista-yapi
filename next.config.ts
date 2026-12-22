@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const yayinda = process.env.SITE_ORTAM === "yayin";
+// GitHub Pages kopyası (`npm run pages`): sunucusuz ve alt klasörde. Boşsa olağan site.
+const pages = process.env.PERAVISTA_PAGES ? new URL(process.env.PERAVISTA_PAGES) : null;
 const gelistirme = process.env.NODE_ENV === "development";
 
 // Üçüncü taraf hiçbir kaynağa izin yok: yazı tipi, betik ve görseller yalnız bu alan adından gelir.
@@ -19,10 +21,15 @@ const icerikIlkesi = [
 
 const ayar: NextConfig = {
   distDir: process.env.PERAVISTA_DERLEME ?? ".next",
+  // `*.sunucu.ts` dosyaları yalnız sunuculu sitede derlenir.
+  pageExtensions: pages ? ["tsx", "ts"] : ["sunucu.ts", "tsx", "ts"],
+  ...(pages ? { output: "export" as const, basePath: pages.pathname, trailingSlash: true, images: { unoptimized: true } } : {}),
+  env: { NEXT_PUBLIC_KOK_YOL: pages?.pathname ?? "", PERAVISTA_KOK: pages?.origin ?? "" },
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: import.meta.dirname },
-  async headers() {
+  // Sunucusuz kopyada başlık gönderilemez.
+  headers: pages ? undefined : async () => {
     return [
       {
         source: "/:yol*",

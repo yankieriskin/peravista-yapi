@@ -1,6 +1,7 @@
 import type { Gorsel } from "@/icerik/gorseller";
+import { dosya } from "@/lib/yol";
 
-const kok = (g: Gorsel) => `/peravista/${g.klasor ?? "aksam"}/${g.ad}`;
+const kok = (g: Gorsel) => dosya(`/peravista/${g.klasor ?? "aksam"}/${g.ad}`);
 export const dizi = (g: Gorsel, uzanti: "avif" | "webp") => g.boylar.map((b) => `${kok(g)}-${b}.${uzanti} ${b}w`).join(", ");
 export const yedek = (g: Gorsel) => `${kok(g)}-${g.boylar[1] ?? g.boylar[0]}.webp`;
 

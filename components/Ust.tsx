@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { HizmetTuru } from "@/icerik/hizmetler";
 import { useKonumuKoru } from "@/lib/kancalar";
+import { sade } from "@/lib/yol";
 import { HareketDugmesi } from "./HareketDugmesi";
 import { Imza } from "./Imza";
 import { Ok } from "./Ok";
@@ -13,7 +14,7 @@ import s from "./Ust.module.css";
 export type MenuOgesi = { ad: string; yol: string; konu?: HizmetTuru };
 
 export function Ust({ menu }: { menu: readonly MenuOgesi[] }) {
-  const yol = usePathname();
+  const yol = sade(usePathname());
   useKonumuKoru(yol);
   const [acik, setAcik] = useState(false);
   const dugme = useRef<HTMLButtonElement>(null);
